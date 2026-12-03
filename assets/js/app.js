@@ -8,6 +8,11 @@ const el={
  languageName:document.querySelector("#language-name")
 };
 function setSidebarExpanded(expanded){
+ // A manual sidebar toggle releases the width lock created by language switching.
+ el.shell.style.removeProperty("grid-template-columns");
+ el.shell.style.removeProperty("transition");
+ const sidebar=el.shell.querySelector(".control-sidebar");
+ sidebar?.style.removeProperty("width");
  el.shell.classList.toggle("is-collapsed",!expanded);
  el.shell.classList.toggle("is-expanded",expanded);
  el.toggle.setAttribute("aria-expanded",String(expanded));
@@ -28,7 +33,6 @@ el.theme.addEventListener("click",()=>{
 const sourceFrame=document.querySelector("#source-frame");
 let currentLanguage="en";
 async function loadToc(language){
- el.tocList.replaceChildren();
  const path=language==="id"?"content/translations/id/chapters.md":"content/chapters.md";
  const response=await fetch(new URL(path,document.baseURI));
  if(!response.ok)throw new Error("Daftar isi gagal dimuat ("+response.status+").");
@@ -40,6 +44,7 @@ async function loadToc(language){
  const nextHeading=remainder.search(/^##\s/m);
  const tocText=nextHeading<0?remainder:remainder.slice(0,nextHeading);
  const entries=[...tocText.matchAll(/^\s*[*+-]\s+(?:\*\s*)?\[([^\]]+)\]\((#[^)]+)\)/gm)];
+ const fragment=document.createDocumentFragment();
  entries.forEach(([ ,label,anchor],index)=>{
   const item=document.createElement("li"),link=document.createElement("a"),number=document.createElement("span");
   number.className="toc-number";
@@ -47,10 +52,20 @@ async function loadToc(language){
   number.title=label.trim(); item.title=label.trim();
   link.href=LOCAL_SOURCE+"?lang="+language+anchor;
   link.target="source-frame"; link.textContent=label.trim();
-  item.append(number,link); el.tocList.append(item);
+  item.append(number,link); fragment.append(item);
  });
+ el.tocList.replaceChildren(fragment);
+}
+function lockLayoutForLanguageChange(){
+ const sidebar=el.shell.querySelector(".control-sidebar");
+ if(!sidebar)return;
+ const width=sidebar.getBoundingClientRect().width;
+ el.shell.style.transition="none";
+ el.shell.style.gridTemplateColumns=width+"px minmax(0,1fr)";
+ sidebar.style.width=width+"px";
 }
 el.language.addEventListener("click",async()=>{
+ lockLayoutForLanguageChange();
  currentLanguage=currentLanguage==="en"?"id":"en";
  document.documentElement.lang=currentLanguage;
  el.languageName.textContent=currentLanguage==="en"?"English":"Indonesia";
@@ -71,7 +86,10 @@ const appShell=document.querySelector("#app-shell");
 let naturalArticleWidth=0;
 function measureNaturalArticle(){
  if(!sourceFrame||!documentMain)return;
- documentMain.style.setProperty("--frame-scale","1");
+ if(naturalArticleWidth){
+  applyFrameScale();
+  return;
+ }
  try{
   const article=sourceFrame.contentDocument?.querySelector("#source-content");
   naturalArticleWidth=article?article.getBoundingClientRect().width:0;
@@ -95,5 +113,5 @@ sourceFrame?.addEventListener("load",measureNaturalArticle);
 appShell?.addEventListener("transitionend",event=>{
  if(event.target===appShell&&event.propertyName==="grid-template-columns")applyFrameScale();
 });
-window.addEventListener("resize",measureNaturalArticle,{passive:true});
+window.addEventListener("resize",()=>{naturalArticleWidth=0;measureNaturalArticle();},{passive:true});
 if(sourceFrame?.contentDocument?.readyState==="complete")measureNaturalArticle();
