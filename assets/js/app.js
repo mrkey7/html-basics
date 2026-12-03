@@ -5,6 +5,9 @@ const el={
  toggle:document.querySelector("#control-toggle"),
  panel:document.querySelector("#control-panel"),
  tocButton:document.querySelector("#toc-shortcut"),
+ tocNav:document.querySelector("#toc-navigation"),
+ tocList:document.querySelector("#toc-list"),
+ tocBack:document.querySelector("#toc-back"),
  theme:document.querySelector("#theme-toggle")
 };
 let tocTarget=null;
@@ -24,12 +27,12 @@ document.addEventListener("keydown",event=>{
   el.toggle.focus();
  }
 });
-el.tocButton.addEventListener("click",()=>{
- if(tocTarget){
-  tocTarget.scrollIntoView({behavior:"smooth",block:"start"});
-  history.replaceState(null,"",location.pathname+location.search+"#table-of-contents");
- }
-});
+function showToc(show){
+ el.tocNav.hidden=!show;
+ el.panel.querySelectorAll(".control-group,.control-link,#toc-shortcut").forEach(node=>node.hidden=show);
+}
+el.tocButton.addEventListener("click",()=>showToc(true));
+el.tocBack.addEventListener("click",()=>showToc(false));
 el.theme.addEventListener("click",()=>{
  const dark=document.documentElement.dataset.theme!=="dark";
  document.documentElement.dataset.theme=dark?"dark":"light";
@@ -50,7 +53,21 @@ async function init(){
    if(clean.startsWith("assets/")||/^(html5-tags|html5-events|html-mcq)\.md(?:$|#)/.test(clean))node.setAttribute(attr,ORIGINAL_BASE+clean);
   });
   const heading=[...el.content.querySelectorAll("h1,h2,h3,h4,h5,h6")].find(x=>x.textContent.trim().toLowerCase()==="table of contents");
-  tocTarget=heading||el.content.querySelector('a[href="#table-of-contents"]')?.parentElement||null;
+  tocTarget=heading||null;
+  const sourceList=heading?.nextElementSibling;
+  if(sourceList?.matches("ul,ol")){
+   [...sourceList.querySelectorAll(":scope > li > a[href^='#']")].forEach((sourceLink,index)=>{
+    const item=document.createElement("li");
+    const link=document.createElement("a");
+    const number=document.createElement("span");
+    number.className="toc-number";
+    number.textContent=String(index+1).padStart(2,"0");
+    link.href=sourceLink.getAttribute("href");
+    link.textContent=sourceLink.textContent.trim();
+    item.append(number,link);
+    el.tocList.append(item);
+   });
+  }
   const hash=decodeURIComponent(location.hash.slice(1));if(hash)document.getElementById(hash)?.scrollIntoView();
  }catch(error){console.error(error);el.content.textContent=error.message;}
 }
