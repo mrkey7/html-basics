@@ -59,3 +59,24 @@ async function init(){
  }catch(error){console.error(error);el.tocList.textContent=error.message;}
 }
 init();
+
+
+// Scale the iframe viewport dynamically on wide screens. The iframe's CSS
+// viewport grows inversely to the visual scale, so its original max-width
+// container occupies more physical screen space without editing source CSS.
+const sourceFrame=document.querySelector("#source-frame");
+const documentMain=document.querySelector("#main-content");
+function updateFrameScale(){
+ if(!sourceFrame||!documentMain)return;
+ const availableWidth=documentMain.clientWidth;
+ const scale=window.matchMedia("(max-width: 760px)").matches
+  ? 1
+  : Math.max(1,Math.min(1.35,availableWidth/1100));
+ documentMain.style.setProperty("--frame-scale",scale.toFixed(3));
+}
+if(documentMain){
+ const frameObserver=new ResizeObserver(updateFrameScale);
+ frameObserver.observe(documentMain);
+ window.addEventListener("resize",updateFrameScale,{passive:true});
+ updateFrameScale();
+}
