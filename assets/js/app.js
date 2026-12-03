@@ -61,38 +61,36 @@ async function init(){
 init();
 
 
-// Measure the article only at scale 1 to prevent cumulative scale feedback.
+// Measure the source article at its natural size; only recalculate scale after layout settles.
 const sourceFrame=document.querySelector("#source-frame");
 const documentMain=document.querySelector("#main-content");
-let scaleMeasureFrame=0;
-function updateFrameScale(){
+const appShell=document.querySelector("#app-shell");
+let naturalArticleWidth=0;
+function measureNaturalArticle(){
  if(!sourceFrame||!documentMain)return;
- if(scaleMeasureFrame)cancelAnimationFrame(scaleMeasureFrame);
+ documentMain.style.setProperty("--frame-scale","1");
+ try{
+  const article=sourceFrame.contentDocument?.querySelector("#source-content");
+  naturalArticleWidth=article?article.getBoundingClientRect().width:0;
+ }catch(error){
+  naturalArticleWidth=0;
+  console.warn("Lebar artikel lokal belum dapat diukur.",error);
+ }
+ applyFrameScale();
+}
+function applyFrameScale(){
+ if(!documentMain||!naturalArticleWidth)return;
  if(window.matchMedia("(max-width: 760px)").matches){
   documentMain.style.setProperty("--frame-scale","1");
   return;
  }
  const availableWidth=documentMain.clientWidth;
- // Always return to the unscaled layout before measuring the article.
- documentMain.style.setProperty("--frame-scale","1");
- scaleMeasureFrame=requestAnimationFrame(()=>{
-  scaleMeasureFrame=0;
-  try{
-   const frameDocument=sourceFrame.contentDocument;
-   const article=frameDocument&&frameDocument.querySelector("#source-content");
-   const articleWidth=article?article.getBoundingClientRect().width:0;
-   if(!articleWidth)return;
-   const scale=Math.max(1,availableWidth/articleWidth);
-   documentMain.style.setProperty("--frame-scale",scale.toFixed(3));
-  }catch(error){
-   console.warn("Lebar artikel lokal belum dapat diukur.",error);
-  }
- });
+ const scale=Math.max(1,availableWidth/naturalArticleWidth);
+ documentMain.style.setProperty("--frame-scale",scale.toFixed(3));
 }
-if(documentMain){
- const frameObserver=new ResizeObserver(updateFrameScale);
- frameObserver.observe(documentMain);
- sourceFrame.addEventListener("load",updateFrameScale);
- window.addEventListener("resize",updateFrameScale,{passive:true});
- updateFrameScale();
-}
+sourceFrame?.addEventListener("load",measureNaturalArticle);
+appShell?.addEventListener("transitionend",event=>{
+ if(event.target===appShell&&event.propertyName==="grid-template-columns")applyFrameScale();
+});
+window.addEventListener("resize",measureNaturalArticle,{passive:true});
+if(sourceFrame?.contentDocument?.readyState==="complete")measureNaturalArticle();
