@@ -10,6 +10,10 @@
   <aside class="control-sidebar" aria-label="Kontrol halaman">
     <button type="button" id="control-toggle" class="control-logo" aria-label="Buka sidebar" aria-expanded="false" aria-controls="control-panel" title="HTML Basics">&lt;/&gt;</button>
     <nav id="control-panel" class="control-panel" aria-label="Kontrol dokumen" hidden>
+      <nav id="toc-navigation" class="toc-navigation" aria-label="Daftar isi dokumen">
+        <div class="toc-navigation-header"><strong>Daftar Isi</strong></div>
+        <ol id="toc-list" class="toc-list"></ol>
+      </nav>
       <div class="control-group">
         <span class="control-label">Tema</span>
         <button type="button" id="theme-toggle" class="control-action" aria-label="Ganti tema">◐ <span>Ganti tema</span></button>
@@ -19,14 +23,6 @@
         <select id="language-select" aria-label="Pilih bahasa"><option value="en">English</option><option value="id">Indonesia</option></select>
       </div>
       <a class="control-link" href="https://learning-zone.github.io/html-basics/" target="_blank" rel="noopener noreferrer">Sumber asal ↗</a>
-      <button type="button" id="toc-shortcut" class="control-action">☷ <span>Daftar isi</span></button>
-      <nav id="toc-navigation" class="toc-navigation" aria-label="Daftar isi dokumen" hidden>
-        <div class="toc-navigation-header">
-          <strong>Daftar Isi</strong>
-          <button type="button" id="toc-back" class="toc-back">Kembali</button>
-        </div>
-        <ol id="toc-list" class="toc-list"></ol>
-      </nav>
     </nav>
   </aside>
   <main id="main-content" class="document-main">
