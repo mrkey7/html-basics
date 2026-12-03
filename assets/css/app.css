@@ -724,3 +724,15 @@ html,body{min-height:100%;margin:0}
 @media(prefers-reduced-motion:reduce){
   .source-frame{transition:none}
 }
+
+
+/* Hide the scrollbar visually; the TOC remains vertically scrollable. */
+.toc-list{
+  scrollbar-width:none;
+  -ms-overflow-style:none;
+}
+.toc-list::-webkit-scrollbar{
+  display:none;
+  width:0;
+  height:0;
+}
