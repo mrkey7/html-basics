@@ -79,7 +79,7 @@ async function loadToc(language){
   link.target="source-frame"; link.textContent=label.trim();
   item.append(number,link); fragment.append(item);
  });
- el.tocList.replaceChildren(fragment);
+ return fragment;
 }
 async function switchLanguage(){
  const nextLanguage=currentLanguage==="en"?"id":"en";
@@ -120,7 +120,7 @@ async function switchLanguage(){
 }
 el.language.addEventListener("click",switchLanguage);
 async function init(){
- try{await loadToc(currentLanguage);}
+ try{el.tocList.replaceChildren(await loadToc(currentLanguage));}
  catch(error){console.error(error);el.tocList.textContent=error.message;}
 }
 init();
