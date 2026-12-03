@@ -1,1 +1,9 @@
 theme: jekyll-theme-cayman
+
+# Render the unchanged Original README as the /original/ page.
+defaults:
+  - scope:
+      path: "original/README.md"
+    values:
+      layout: default
+      permalink: /original/

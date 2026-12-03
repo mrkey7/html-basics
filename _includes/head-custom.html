@@ -1,0 +1,15 @@
+<style>
+#open-modern-mode{position:fixed;z-index:9999;right:22px;bottom:22px;display:inline-flex;align-items:center;gap:8px;padding:11px 17px;border-radius:999px;background:#155eef;color:#fff;box-shadow:0 5px 22px rgba(0,0,0,.22);font:600 14px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-decoration:none}
+#open-modern-mode:hover{background:#104dcc;text-decoration:none}
+</style>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+ if(!window.location.pathname.includes("/original/"))return;
+ const link=document.createElement("a");
+ link.id="open-modern-mode";
+ link.href="{{ '/modern/' | relative_url }}";
+ link.textContent="Open Modern";
+ link.setAttribute("aria-label","Open Modern version");
+ document.body.appendChild(link);
+});
+</script>
