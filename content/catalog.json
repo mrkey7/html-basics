@@ -1,9 +1,15 @@
 {
   "version": 1,
   "defaultLanguage": "en",
-  "languages": ["en", "id"],
+  "languages": [
+    "en",
+    "id"
+  ],
   "defaultMode": "modern",
-  "modes": ["modern", "original"],
+  "modes": [
+    "modern",
+    "original"
+  ],
   "translations": {
     "en": {
       "languageLabel": "Language",
@@ -38,7 +44,13 @@
       "iframeTitle": "HTML Iframes",
       "iframeDescription": "Embed documents and understand communication across browsing contexts.",
       "html5Title": "HTML5 APIs",
-      "html5Description": "Explore browser capabilities such as storage, media, canvas, and workers."
+      "html5Description": "Explore browser capabilities such as storage, media, canvas, and workers.",
+      "backToTopics": "All topics",
+      "previousChapter": "Previous chapter",
+      "nextChapter": "Next chapter",
+      "translationNotice": "An Indonesian translation is not available for this chapter yet. The English source is displayed.",
+      "sourceDocument": "Open original source",
+      "chapterLabel": "CHAPTER"
     },
     "id": {
       "languageLabel": "Bahasa",
@@ -73,17 +85,71 @@
       "iframeTitle": "IFrame HTML",
       "iframeDescription": "Menyematkan dokumen dan memahami komunikasi antar-konteks browser.",
       "html5Title": "API HTML5",
-      "html5Description": "Mengenal kemampuan browser seperti storage, media, canvas, dan worker."
+      "html5Description": "Mengenal kemampuan browser seperti storage, media, canvas, dan worker.",
+      "backToTopics": "Semua materi",
+      "previousChapter": "Bab sebelumnya",
+      "nextChapter": "Bab berikutnya",
+      "translationNotice": "Terjemahan bahasa Indonesia untuk bab ini belum tersedia. Materi sumber bahasa Inggris ditampilkan.",
+      "sourceDocument": "Buka sumber asli",
+      "chapterLabel": "BAB"
     }
   },
   "sections": [
-    {"id":"introduction","titleKey":"introductionTitle","descriptionKey":"introductionDescription","href":"README.md#introduction","source":"README.md"},
-    {"id":"tags","titleKey":"tagsTitle","descriptionKey":"tagsDescription","href":"html5-tags.md","source":"html5-tags.md"},
-    {"id":"events","titleKey":"eventsTitle","descriptionKey":"eventsDescription","href":"html5-events.md","source":"html5-events.md"},
-    {"id":"forms","titleKey":"formsTitle","descriptionKey":"formsDescription","href":"README.md#html-forms","source":"README.md"},
-    {"id":"tables","titleKey":"tablesTitle","descriptionKey":"tablesDescription","href":"README.md#html-tables","source":"README.md"},
-    {"id":"lists","titleKey":"listsTitle","descriptionKey":"listsDescription","href":"README.md#html-lists","source":"README.md"},
-    {"id":"iframe","titleKey":"iframeTitle","descriptionKey":"iframeDescription","href":"README.md#html-iframe","source":"README.md"},
-    {"id":"html5-apis","titleKey":"html5Title","descriptionKey":"html5Description","href":"README.md#html5-apis","source":"README.md"}
+    {
+      "id": "introduction",
+      "titleKey": "introductionTitle",
+      "descriptionKey": "introductionDescription",
+      "href": "README.md#introduction",
+      "source": "README.md"
+    },
+    {
+      "id": "tags",
+      "titleKey": "tagsTitle",
+      "descriptionKey": "tagsDescription",
+      "href": "html5-tags.md",
+      "source": "html5-tags.md"
+    },
+    {
+      "id": "events",
+      "titleKey": "eventsTitle",
+      "descriptionKey": "eventsDescription",
+      "href": "html5-events.md",
+      "source": "html5-events.md"
+    },
+    {
+      "id": "forms",
+      "titleKey": "formsTitle",
+      "descriptionKey": "formsDescription",
+      "href": "README.md#html-forms",
+      "source": "README.md"
+    },
+    {
+      "id": "tables",
+      "titleKey": "tablesTitle",
+      "descriptionKey": "tablesDescription",
+      "href": "README.md#html-tables",
+      "source": "README.md"
+    },
+    {
+      "id": "lists",
+      "titleKey": "listsTitle",
+      "descriptionKey": "listsDescription",
+      "href": "README.md#html-lists",
+      "source": "README.md"
+    },
+    {
+      "id": "iframe",
+      "titleKey": "iframeTitle",
+      "descriptionKey": "iframeDescription",
+      "href": "README.md#html-iframe",
+      "source": "README.md"
+    },
+    {
+      "id": "html5-apis",
+      "titleKey": "html5Title",
+      "descriptionKey": "html5Description",
+      "href": "README.md#html5-apis",
+      "source": "README.md"
+    }
   ]
 }
