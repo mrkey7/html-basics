@@ -522,3 +522,30 @@ html,body{min-height:100%;margin:0}
   border:0;
   border-radius:2px;
 }
+
+
+/* Make sidebar hover states clearly visible in both expanded and mini modes. */
+.control-sidebar .sidebar-brand-toggle,
+.control-sidebar .control-action,
+.control-sidebar .control-link,
+.control-sidebar .toc-list li{
+  transition:background-color .12s ease,color .12s ease,box-shadow .12s ease;
+}
+.control-sidebar .sidebar-brand-toggle:hover,
+.control-sidebar .control-action:hover,
+.control-sidebar .control-link:hover{
+  background:var(--accent-soft);
+  color:var(--accent);
+  box-shadow:inset 0 0 0 1px var(--accent);
+}
+.control-sidebar .toc-list li:hover{
+  background:var(--accent-soft);
+  box-shadow:inset 0 0 0 1px var(--accent);
+}
+.control-sidebar .toc-list li:hover .toc-number,
+.control-sidebar .toc-list li:hover a{
+  color:var(--accent);
+}
+.control-sidebar .toc-list a:hover{
+  color:var(--accent);
+}
