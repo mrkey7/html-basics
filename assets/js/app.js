@@ -13,7 +13,7 @@ function setSidebarExpanded(expanded){
  el.toggle.setAttribute("aria-expanded",String(expanded));
  el.toggle.setAttribute("aria-label",expanded?"Minimalkan sidebar":"Buka sidebar");
 }
-if(el.toggle&&el.shell){el.toggle.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();const expanded=el.shell.classList.contains("is-collapsed");setSidebarExpanded(expanded);});}
+document.addEventListener("click",event=>{const toggle=event.target.closest("#control-toggle");if(!toggle||!el.shell)return;event.preventDefault();const expanded=el.shell.classList.contains("is-collapsed");setSidebarExpanded(expanded);});
 document.addEventListener("keydown",event=>{
  if(event.key==="Escape"&&el.shell.classList.contains("is-expanded")){
   setSidebarExpanded(false);
@@ -37,9 +37,9 @@ async function loadToc(language){
  const match=new RegExp("^##\\s+"+heading+"\\s*$","mi").exec(markdown);
  if(!match)throw new Error("Bagian "+heading+" tidak ditemukan.");
  const remainder=markdown.slice(match.index+match[0].length);
- const nextHeading=remainder.search(/^##\\s/m);
+ const nextHeading=remainder.search(/^##\s/m);
  const tocText=nextHeading<0?remainder:remainder.slice(0,nextHeading);
- const entries=[...tocText.matchAll(/^\\s*[*+-]\\s+(?:\\*\\s*)?\\[([^\\]]+)\\]\\((#[^)]+)\\)/gm)];
+ const entries=[...tocText.matchAll(/^\s*[*+-]\s+(?:\*\s*)?\[([^\]]+)\]\((#[^)]+)\)/gm)];
  entries.forEach(([ ,label,anchor],index)=>{
   const item=document.createElement("li"),link=document.createElement("a"),number=document.createElement("span");
   number.className="toc-number";
