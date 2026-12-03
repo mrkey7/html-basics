@@ -13,7 +13,7 @@ function setSidebarExpanded(expanded){
  el.toggle.setAttribute("aria-expanded",String(expanded));
  el.toggle.setAttribute("aria-label",expanded?"Minimalkan sidebar":"Buka sidebar");
 }
-el.toggle.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();setSidebarExpanded(el.shell.classList.contains("is-collapsed"));});
+if(el.toggle&&el.shell){el.toggle.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();const expanded=el.shell.classList.contains("is-collapsed");setSidebarExpanded(expanded);});}
 document.addEventListener("keydown",event=>{
  if(event.key==="Escape"&&el.shell.classList.contains("is-expanded")){
   setSidebarExpanded(false);
@@ -39,7 +39,7 @@ async function loadToc(language){
  const remainder=markdown.slice(match.index+match[0].length);
  const nextHeading=remainder.search(/^##\\s/m);
  const tocText=nextHeading<0?remainder:remainder.slice(0,nextHeading);
- const entries=[...tocText.matchAll(/^\\s*[*+-]\\s+\\[([^\\]]+)\\]\\((#[^)]+)\\)/gm)];
+ const entries=[...tocText.matchAll(/^\\s*[*+-]\\s+(?:\\*\\s*)?\\[([^\\]]+)\\]\\((#[^)]+)\\)/gm)];
  entries.forEach(([ ,label,anchor],index)=>{
   const item=document.createElement("li"),link=document.createElement("a"),number=document.createElement("span");
   number.className="toc-number";
