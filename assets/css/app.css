@@ -497,3 +497,28 @@ html,body{min-height:100%;margin:0}
   min-height:0;
   overflow-y:auto;
 }
+
+
+/* Match the TOC scrollbar thickness to the sidebar mode. */
+.toc-list{
+  scrollbar-width:thin;
+  scrollbar-color:var(--line) transparent;
+  scrollbar-gutter:stable;
+}
+.toc-list::-webkit-scrollbar{width:6px}
+.toc-list::-webkit-scrollbar-track{background:transparent}
+.toc-list::-webkit-scrollbar-thumb{
+  border:2px solid transparent;
+  border-radius:8px;
+  background:var(--line);
+  background-clip:padding-box;
+}
+.app-shell.is-collapsed .toc-list{
+  scrollbar-width:thin;
+  scrollbar-gutter:auto;
+}
+.app-shell.is-collapsed .toc-list::-webkit-scrollbar{width:2px}
+.app-shell.is-collapsed .toc-list::-webkit-scrollbar-thumb{
+  border:0;
+  border-radius:2px;
+}
