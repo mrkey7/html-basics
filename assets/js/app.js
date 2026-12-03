@@ -5,7 +5,9 @@ const el={
  toggle:document.querySelector("#control-toggle"),
  panel:document.querySelector("#control-panel"),
  tocList:document.querySelector("#toc-list"),
- theme:document.querySelector("#theme-toggle")
+ theme:document.querySelector("#theme-toggle"),
+ language:document.querySelector("#language-toggle"),
+ languageName:document.querySelector("#language-name")
 };
 function setSidebarExpanded(expanded){
  el.shell.classList.toggle("is-collapsed",!expanded);
@@ -26,6 +28,12 @@ el.theme.addEventListener("click",()=>{
  const dark=document.documentElement.dataset.theme!=="dark";
  document.documentElement.dataset.theme=dark?"dark":"light";
  el.theme.title=dark?"Beralih ke tema terang":"Beralih ke tema gelap";
+});
+el.language.addEventListener("click",()=>{
+ const next=document.documentElement.lang==="en"?"id":"en";
+ document.documentElement.lang=next;
+ el.languageName.textContent=next==="en"?"English":"Indonesia";
+ el.language.title="Ganti bahasa";
 });
 async function init(){
  try{
