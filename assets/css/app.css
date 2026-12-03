@@ -313,3 +313,10 @@ select {
 .app-shell.is-collapsed .toc-number{display:grid;place-items:center;width:28px;height:28px;border-radius:7px;background:var(--surface-soft);font-size:10px}
 .app-shell.is-collapsed .toc-list a{display:none}
 @media(max-width:760px){.sidebar-brand{font-size:13px}.language-group select{margin-left:39px;width:calc(100% - 39px)}}
+
+/* The HTML logo is also the sidebar toggle; keep its title inline. */
+.sidebar-brand{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;min-height:42px;padding:0 5px 10px}
+.sidebar-brand .control-logo{position:static;flex:0 0 30px;width:30px;height:30px;margin:0;padding:0;border:0;border-radius:8px;box-shadow:none;font-size:13px}
+.sidebar-brand .control-logo:hover{transform:none;box-shadow:none}
+.app-shell.is-collapsed .sidebar-brand{justify-content:center;gap:0;padding:0 0 8px}
+.app-shell.is-collapsed .sidebar-brand .control-logo{width:34px;height:34px;flex-basis:34px}
