@@ -10,7 +10,6 @@ const el={
 function setSidebarExpanded(expanded){
  el.shell.classList.toggle("is-collapsed",!expanded);
  el.shell.classList.toggle("is-expanded",expanded);
- el.panel.hidden=!expanded;
  el.toggle.setAttribute("aria-expanded",String(expanded));
  el.toggle.setAttribute("aria-label",expanded?"Minimalkan sidebar":"Buka sidebar");
 }
@@ -26,7 +25,7 @@ document.addEventListener("keydown",event=>{
 el.theme.addEventListener("click",()=>{
  const dark=document.documentElement.dataset.theme!=="dark";
  document.documentElement.dataset.theme=dark?"dark":"light";
- el.theme.querySelector("span").textContent=dark?"Tema terang":"Tema gelap";
+ el.theme.title=dark?"Beralih ke tema terang":"Beralih ke tema gelap";
 });
 async function init(){
  try{
