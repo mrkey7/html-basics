@@ -29,6 +29,7 @@ el.language.addEventListener("click",()=>{
  const next=document.documentElement.lang==="en"?"id":"en";
  document.documentElement.lang=next;
  el.languageName.textContent=next==="en"?"English":"Indonesia";
+ el.language.title=next==="en"?"Switch language to Indonesia":"Ganti bahasa ke English";
 });
 async function init(){
  try{
@@ -50,6 +51,8 @@ async function init(){
    const number=document.createElement("span");
    number.className="toc-number";
    number.textContent=String(index+1).padStart(2,"0");
+   number.title=label.trim();
+   item.title=label.trim();
    link.href=LOCAL_SOURCE+anchor;
    link.target="source-frame";
    link.textContent=label.trim();
