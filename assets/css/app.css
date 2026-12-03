@@ -398,7 +398,7 @@ html,body{min-height:100%;margin:0}
 .app-shell.is-collapsed .control-sidebar > #control-panel{display:flex}
 
 
-/* Dynamically scale the external source page to use wide desktop viewports. */
+/* Scale the local source using the measured article width. */
 .document-main{--frame-scale:1;overflow:hidden}
 .source-frame{
  width:calc(100% / var(--frame-scale));
@@ -406,6 +406,8 @@ html,body{min-height:100%;margin:0}
  min-height:calc(100vh / var(--frame-scale));
  transform:scale(var(--frame-scale));
  transform-origin:top left;
+ border:0;
+ display:block;
 }
 @media(max-width:760px){
  .document-main{--frame-scale:1}
