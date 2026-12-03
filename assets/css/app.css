@@ -237,7 +237,7 @@ select {
 
 
 /* Persistent two-column layout: sidebar + document */
-.app-shell{display:grid;grid-template-columns:58px minmax(0,1fr);min-height:100vh;align-items:stretch;transition:grid-template-columns .22s ease}
+.app-shell{display:grid;grid-template-columns:58px minmax(0,1fr);min-height:100vh;align-items:stretch;transition:grid-template-columns .120ms ease}
 .app-shell.is-expanded{grid-template-columns:236px minmax(0,1fr)}
 .control-sidebar{position:sticky;top:0;align-self:start;display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;height:100vh;min-height:100vh;padding:12px 8px;overflow-x:hidden;overflow-y:auto;border-right:1px solid var(--line);background:var(--surface);z-index:20}
 .control-logo{position:static;flex:0 0 42px;width:42px;height:42px;margin:0;border-radius:11px}
