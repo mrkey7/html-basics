@@ -768,3 +768,42 @@ html,body{min-height:100%;margin:0}
   color:var(--text);
   box-shadow:none;
 }
+
+
+/* Alternative mini TOC: quiet, typographic number rail. */
+.app-shell.is-collapsed .toc-list{
+  padding:6px 0;
+}
+.app-shell.is-collapsed .toc-list li{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:34px;
+  margin:0;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+}
+.app-shell.is-collapsed .toc-number{
+  display:block;
+  width:auto;
+  height:auto;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:var(--muted);
+  font-family:"DM Sans",sans-serif;
+  font-size:13px;
+  font-weight:400;
+  line-height:1;
+  font-variant-numeric:tabular-nums;
+}
+.app-shell.is-collapsed .toc-list li:hover,
+.app-shell.is-collapsed .toc-list li:hover .toc-number{
+  background:transparent;
+  color:var(--text);
+  box-shadow:none;
+}
