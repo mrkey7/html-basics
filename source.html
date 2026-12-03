@@ -35,6 +35,10 @@ body{margin:0}
 <script>
 (function(){
  const BASE="https://learning-zone.github.io/html-basics/";
+ const language=new URLSearchParams(location.search).get("lang")==="id"?"id":"en";
+ document.documentElement.lang=language;
+ document.querySelector(".project-name").textContent=language==="id"?"Dasar-Dasar HTML (HTML5)":"HTML Basics ( HTML-5 )";
+ document.querySelector(".btn").textContent=language==="id"?"Lihat di GitHub":"View on GitHub";
  const target=document.querySelector("#source-content");
  const slugCounts=new Map();
  function slugify(value){
@@ -59,7 +63,8 @@ body{margin:0}
  }
  async function render(){
   try{
-   const response=await fetch("content/chapters.md");
+   const documentPath=language==="id"?"content/translations/id/chapters.md":"content/chapters.md";
+   const response=await fetch(documentPath);
    if(!response.ok)throw new Error("Dokumen lokal gagal dimuat: "+response.status);
    const markdown=await response.text();
    if(!window.markdownit)throw new Error("Markdown renderer gagal dimuat.");
