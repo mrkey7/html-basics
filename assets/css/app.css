@@ -10,7 +10,8 @@
   --line: #e5e9ef;
   --accent: #3157d5;
   --accent-soft: #edf1ff;
-  --sidebar-width: 68px;\n  --sidebar-expanded-width: 260px;
+  --sidebar-width: 68px;
+  --sidebar-expanded-width: 260px;
   --shadow: 0 12px 36px rgba(24, 34, 48, .06);
 }
 :root[data-theme="dark"] {
@@ -89,9 +90,9 @@ select {
 .sidebar.is-expanded .sidebar-toggle { align-self: flex-end; }
 .sidebar:not(.is-expanded) { align-items: center; padding: 14px 7px; }
 .sidebar:not(.is-expanded) .sidebar-toggle { align-self: center; }
-.sidebar:not(.is-expanded) .nav-title { display: block; overflow: hidden; color: inherit; font-size: 13px; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
+.sidebar:not(.is-expanded) .nav-title { display: none; }
 .sidebar:not(.is-expanded) .section-navigation { justify-items: center; }
-.sidebar:not(.is-expanded) .nav-link { width: 42px; min-height: 40px; display: grid; place-items: center; padding: 0; }
+.sidebar:not(.is-expanded) .nav-link { width: 42px; min-height: 40px; display: grid; grid-template-columns: 1fr; place-items: center; padding: 0; }
 .sidebar-heading, .eyebrow { color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .14em; }
 .sidebar-heading { padding: 0 10px 13px; }
 .search-box {
