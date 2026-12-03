@@ -72,6 +72,7 @@ select {
   background: var(--surface); color: var(--text); cursor: pointer; font-size: 18px;
 }
 .page-layout { display: grid; grid-template-columns: var(--sidebar-width) minmax(0, 1fr); min-height: calc(100vh - 70px); }
+.page-layout:has(.sidebar.is-expanded) { grid-template-columns: var(--sidebar-expanded-width) minmax(0, 1fr); }
 .sidebar {
   position: sticky; top: 70px; height: calc(100vh - 70px); overflow-x: hidden; overflow-y: auto;
   display: flex; flex-direction: column; align-items: center; padding: 14px 7px;
