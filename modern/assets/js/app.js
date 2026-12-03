@@ -40,7 +40,7 @@ async function renderChapter(ch,scroll=true){
   el.content.innerHTML=DOMPurify.sanitize(marked.parse(markdown,{gfm:true}));
   el.content.querySelectorAll("a[href],img[src]").forEach(node=>{
    const attr=node.tagName==="IMG"?"src":"href",value=node.getAttribute(attr);
-   if(value&&(/^(assets\\/|html5-tags\\.md|html5-events\\.md|html-mcq\\.md)/).test(value))node.setAttribute(attr,"../original/"+value);
+   if(value&&(value.startsWith("assets/")||value.startsWith("html5-tags.md")||value.startsWith("html5-events.md")||value.startsWith("html-mcq.md")))node.setAttribute(attr,"../original/"+value);
   });
   
   let extra="";if(ch.number===2)extra+='<p><a href="../original/html5-tags.md">html5-tags.md ↗</a></p>';if(ch.number===3)extra+='<p><a href="../original/html5-events.md">html5-events.md ↗</a></p>';
