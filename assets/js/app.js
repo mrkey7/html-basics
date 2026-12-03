@@ -1,5 +1,6 @@
 const ORIGINAL_BASE="https://learning-zone.github.io/html-basics/";
 const el={
+ shell:document.querySelector("#app-shell"),
  content:document.querySelector("#source-content"),
  toggle:document.querySelector("#control-toggle"),
  panel:document.querySelector("#control-panel"),
@@ -7,30 +8,27 @@ const el={
  theme:document.querySelector("#theme-toggle")
 };
 let tocTarget=null;
-function closePanel(){
- el.panel.hidden=true;
- el.toggle.setAttribute("aria-expanded","false");
- el.toggle.setAttribute("aria-label","Open controls");
+function setSidebarExpanded(expanded){
+ el.shell.classList.toggle("is-collapsed",!expanded);
+ el.shell.classList.toggle("is-expanded",expanded);
+ el.panel.hidden=!expanded;
+ el.toggle.setAttribute("aria-expanded",String(expanded));
+ el.toggle.setAttribute("aria-label",expanded?"Minimalkan sidebar":"Buka sidebar");
 }
-function togglePanel(){
- const opening=el.panel.hidden;
- el.panel.hidden=!opening;
- el.toggle.setAttribute("aria-expanded",String(opening));
- el.toggle.setAttribute("aria-label",opening?"Close controls":"Open controls");
-}
-el.toggle.addEventListener("click",togglePanel);
-document.addEventListener("pointerdown",event=>{
- if(!el.panel.hidden&&!event.target.closest(".floating-control"))closePanel();
+el.toggle.addEventListener("click",()=>{
+ setSidebarExpanded(el.shell.classList.contains("is-collapsed"));
 });
 document.addEventListener("keydown",event=>{
- if(event.key==="Escape"&&!el.panel.hidden){closePanel();el.toggle.focus();}
+ if(event.key==="Escape"&&el.shell.classList.contains("is-expanded")){
+  setSidebarExpanded(false);
+  el.toggle.focus();
+ }
 });
 el.tocButton.addEventListener("click",()=>{
  if(tocTarget){
   tocTarget.scrollIntoView({behavior:"smooth",block:"start"});
   history.replaceState(null,"",location.pathname+location.search+"#table-of-contents");
  }
- closePanel();
 });
 el.theme.addEventListener("click",()=>{
  const dark=document.documentElement.dataset.theme!=="dark";
