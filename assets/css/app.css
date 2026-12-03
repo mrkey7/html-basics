@@ -736,3 +736,9 @@ html,body{min-height:100%;margin:0}
   width:0;
   height:0;
 }
+
+
+/* Match compact sidebar icon scale to the ChatGPT reference. */
+.control-sidebar .sidebar-icon{
+  font-size:20px;
+}
