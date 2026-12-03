@@ -30,8 +30,33 @@ el.theme.addEventListener("click",()=>{
  document.documentElement.dataset.theme=dark?"dark":"light";
  el.theme.title=dark?"Beralih ke tema terang":"Beralih ke tema gelap";
 });
-const sourceFrame=document.querySelector("#source-frame");
+let activeFrame=document.querySelector("#source-frame");
+let spareFrame=null;
 let currentLanguage="en";
+activeFrame.classList.add("is-visible");
+function prepareSpareFrame(){
+ if(spareFrame)return spareFrame;
+ spareFrame=document.createElement("iframe");
+ spareFrame.className="source-frame";
+ spareFrame.id="source-frame-staging";
+ spareFrame.name="source-frame-staging";
+ spareFrame.title="HTML Basics – prepared language";
+ spareFrame.setAttribute("aria-hidden","true");
+ spareFrame.tabIndex=-1;
+ document.querySelector("#main-content").append(spareFrame);
+ return spareFrame;
+}
+function waitForFrame(frame,url){
+ return new Promise((resolve,reject)=>{
+  const timer=window.setTimeout(()=>{cleanup();reject(new Error("Dokumen bahasa baru terlalu lama dimuat."));},20000);
+  const cleanup=()=>{window.clearTimeout(timer);frame.removeEventListener("load",onLoad);frame.removeEventListener("error",onError);};
+  const onLoad=()=>{cleanup();resolve();};
+  const onError=()=>{cleanup();reject(new Error("Dokumen bahasa baru gagal dimuat."));};
+  frame.addEventListener("load",onLoad,{once:true});
+  frame.addEventListener("error",onError,{once:true});
+  frame.src=url;
+ });
+}
 async function loadToc(language){
  const path=language==="id"?"content/translations/id/chapters.md":"content/chapters.md";
  const response=await fetch(new URL(path,document.baseURI));
@@ -56,24 +81,44 @@ async function loadToc(language){
  });
  el.tocList.replaceChildren(fragment);
 }
-function lockLayoutForLanguageChange(){
- const sidebar=el.shell.querySelector(".control-sidebar");
- if(!sidebar)return;
- const width=sidebar.getBoundingClientRect().width;
- el.shell.style.transition="none";
- el.shell.style.gridTemplateColumns=width+"px minmax(0,1fr)";
- sidebar.style.width=width+"px";
+async function switchLanguage(){
+ const nextLanguage=currentLanguage==="en"?"id":"en";
+ el.language.disabled=true;
+ try{
+  const [tocFragment]=await Promise.all([
+   loadToc(nextLanguage),
+   waitForFrame(prepareSpareFrame(),LOCAL_SOURCE+"?lang="+nextLanguage)
+  ]);
+  const nextFrame=spareFrame;
+  const nextArticle=nextFrame.contentDocument?.querySelector("#source-content");
+  const nextNaturalWidth=nextArticle?nextArticle.getBoundingClientRect().width:0;
+  if(nextNaturalWidth)naturalArticleWidth=nextNaturalWidth;
+  el.tocList.replaceChildren(tocFragment);
+  nextFrame.classList.add("is-visible");
+  activeFrame.classList.remove("is-visible");
+  const oldFrame=activeFrame;
+  activeFrame=nextFrame;
+  spareFrame=oldFrame;
+  activeFrame.id="source-frame";
+  activeFrame.name="source-frame";
+  activeFrame.removeAttribute("aria-hidden");
+  activeFrame.removeAttribute("tabindex");
+  spareFrame.id="source-frame-staging";
+  spareFrame.name="source-frame-staging";
+  spareFrame.setAttribute("aria-hidden","true");
+  spareFrame.tabIndex=-1;
+  currentLanguage=nextLanguage;
+  document.documentElement.lang=currentLanguage;
+  el.languageName.textContent=currentLanguage==="en"?"English":"Indonesia";
+  el.language.title=currentLanguage==="en"?"Switch language to Indonesia":"Ganti bahasa ke English";
+  applyFrameScale();
+ }catch(error){
+  console.error(error);
+ }finally{
+  el.language.disabled=false;
+ }
 }
-el.language.addEventListener("click",async()=>{
- lockLayoutForLanguageChange();
- currentLanguage=currentLanguage==="en"?"id":"en";
- document.documentElement.lang=currentLanguage;
- el.languageName.textContent=currentLanguage==="en"?"English":"Indonesia";
- el.language.title=currentLanguage==="en"?"Switch language to Indonesia":"Ganti bahasa ke English";
- sourceFrame.src=LOCAL_SOURCE+"?lang="+currentLanguage;
- try{await loadToc(currentLanguage);}
- catch(error){console.error(error);el.tocList.textContent=error.message;}
-});
+el.language.addEventListener("click",switchLanguage);
 async function init(){
  try{await loadToc(currentLanguage);}
  catch(error){console.error(error);el.tocList.textContent=error.message;}
@@ -85,13 +130,13 @@ const documentMain=document.querySelector("#main-content");
 const appShell=document.querySelector("#app-shell");
 let naturalArticleWidth=0;
 function measureNaturalArticle(){
- if(!sourceFrame||!documentMain)return;
+ if(!activeFrame||!documentMain)return;
  if(naturalArticleWidth){
   applyFrameScale();
   return;
  }
  try{
-  const article=sourceFrame.contentDocument?.querySelector("#source-content");
+  const article=activeFrame.contentDocument?.querySelector("#source-content");
   naturalArticleWidth=article?article.getBoundingClientRect().width:0;
  }catch(error){
   naturalArticleWidth=0;
@@ -109,9 +154,9 @@ function applyFrameScale(){
  const scale=Math.max(1,availableWidth/naturalArticleWidth);
  documentMain.style.setProperty("--frame-scale",scale.toFixed(3));
 }
-sourceFrame?.addEventListener("load",measureNaturalArticle);
+activeFrame?.addEventListener("load",measureNaturalArticle);
 appShell?.addEventListener("transitionend",event=>{
  if(event.target===appShell&&event.propertyName==="grid-template-columns")applyFrameScale();
 });
 window.addEventListener("resize",()=>{naturalArticleWidth=0;measureNaturalArticle();},{passive:true});
-if(sourceFrame?.contentDocument?.readyState==="complete")measureNaturalArticle();
+if(activeFrame?.contentDocument?.readyState==="complete")measureNaturalArticle();
