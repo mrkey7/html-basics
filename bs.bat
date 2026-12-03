@@ -1,10 +1,10 @@
 @ECHO OFF
 
-SETLOCAL
+::SETLOCAL
 REM SETLOCAL ENABLEDELAYEDEXPANSION
 
 browser-sync start --server --files "index.html, assets/css/*.css, assets/js/*.js, content/**/*.json"
 
-PAUSE 
-ENDLOCAL
+::PAUSE 
+::ENDLOCAL
 EXIT /B 
