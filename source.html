@@ -36,7 +36,7 @@ body{margin:0}
  const target=document.querySelector("#source-content");
  const slugCounts=new Map();
  function slugify(value){
-  const slug=value.trim().toLowerCase().replace(/\\s+/g,"-").replace(/[^\\p{L}\\p{N}_-]/gu,"");
+  const slug=value.trim().toLowerCase().replace(/\s+/g,"-").replace(/[^\p{L}\p{N}_-]/gu,"");
   const count=slugCounts.get(slug)||0;slugCounts.set(slug,count+1);
   return count?slug+"-"+count:slug;
  }
@@ -49,7 +49,7 @@ body{margin:0}
   box.querySelectorAll("[href],[src]").forEach(node=>{
    for(const attr of ["href","src"]){
     const value=node.getAttribute(attr);
-    if(!value||value.startsWith("#")||/^(?:[a-z]+:|\\/\\/|data:)/i.test(value))continue;
+    if(!value||value.startsWith("#")||/^(?:[a-z]+:|\/\/|data:)/i.test(value))continue;
     node.setAttribute(attr,new URL(value,BASE).href);
    }
   });
