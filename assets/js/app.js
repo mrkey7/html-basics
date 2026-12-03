@@ -39,7 +39,7 @@ async function init(){
   const markdown=await response.text();
   const tocSection=markdown.match(/^##\s+Table of Contents\s*\r?\n([\s\S]*?)(?=\r?\n##\s|$)/mi);
   if(!tocSection)throw new Error("Bagian Table of Contents tidak ditemukan di chapters.md.");
-  const entries=[...tocSection[1].matchAll(/^\s*[*+-]\s+\[([^\]]+)\]\((#[^)]+)\)/gm);
+  const entries=[...tocSection[1].matchAll(/^\s*[*+-]\s+\[([^\]]+)\]\((#[^)]+)\)/gm)];
   entries.forEach(([ ,label,anchor],index)=>{
    const item=document.createElement("li");
    const link=document.createElement("a");
