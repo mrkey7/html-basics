@@ -37,9 +37,13 @@ async function init(){
   const response=await fetch(tocUrl);
   if(!response.ok)throw new Error("Daftar isi sumber tidak dapat dimuat ("+response.status+").");
   const markdown=await response.text();
-  const tocSection=markdown.match(/^##\s+Table of Contents\s*\r?\n([\s\S]*?)(?=\r?\n##\s|$)/mi);
-  if(!tocSection)throw new Error("Bagian Table of Contents tidak ditemukan di chapters.md.");
-  const entries=[...tocSection[1].matchAll(/^\s*[*+-]\s+\[([^\]]+)\]\((#[^)]+)\)/gm)];
+  const tocHeading=markdown.match(/^##\s+Table of Contents\s*$/mi);
+  if(!tocHeading)throw new Error("Bagian Table of Contents tidak ditemukan di chapters.md.");
+  const tocStart=tocHeading.index+tocHeading[0].length;
+  const tocRemainder=markdown.slice(tocStart);
+  const nextHeading=tocRemainder.search(/^##\s/m);
+  const tocText=nextHeading<0?tocRemainder:tocRemainder.slice(0,nextHeading);
+  const entries=[...tocText.matchAll(/^\s*[*+-]\s+\[([^\]]+)\]\((#[^)]+)\)/gm)];
   entries.forEach(([ ,label,anchor],index)=>{
    const item=document.createElement("li");
    const link=document.createElement("a");
