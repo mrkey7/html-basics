@@ -396,3 +396,18 @@ html,body{min-height:100%;margin:0}
 .app-shell.is-collapsed .control-sidebar > .sidebar-brand-toggle{align-self:center;width:42px;justify-content:center}
 .control-sidebar > #control-panel{display:flex}
 .app-shell.is-collapsed .control-sidebar > #control-panel{display:flex}
+
+
+/* Dynamically scale the external source page to use wide desktop viewports. */
+.document-main{--frame-scale:1;overflow:hidden}
+.source-frame{
+ width:calc(100% / var(--frame-scale));
+ height:calc(100vh / var(--frame-scale));
+ min-height:calc(100vh / var(--frame-scale));
+ transform:scale(var(--frame-scale));
+ transform-origin:top left;
+}
+@media(max-width:760px){
+ .document-main{--frame-scale:1}
+ .source-frame{width:100%;height:100dvh;min-height:100dvh;transform:none}
+}
