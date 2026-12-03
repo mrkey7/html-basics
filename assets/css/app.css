@@ -413,3 +413,8 @@ html,body{min-height:100%;margin:0}
  .document-main{--frame-scale:1}
  .source-frame{width:100%;height:100dvh;min-height:100dvh;transform:none}
 }
+
+
+/* Remove vertical gaps between theme, language, and shortcut controls. */
+.control-panel .control-group{padding-top:0;padding-bottom:0}
+.control-panel .source-link{margin-top:0;margin-bottom:0}
