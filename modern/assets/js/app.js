@@ -1,3 +1,4 @@
+const ORIGINAL_BASE="https://mrkey7.github.io/html-basics/";
 const state={language:"en",theme:"light",sidebarExpanded:true,catalog:null,translations:null,chapters:[],source:null,currentChapter:null};
 const el={language:document.querySelector("#language-select"),theme:document.querySelector("#theme-toggle"),nav:document.querySelector("#section-navigation"),sidebar:document.querySelector("#chapter-sidebar"),sidebarToggle:document.querySelector("#sidebar-toggle"),grid:document.querySelector("#topic-grid"),count:document.querySelector("#topic-count"),home:document.querySelector("#home-view"),reader:document.querySelector("#reader-view"),content:document.querySelector("#reader-content"),notice:document.querySelector("#translation-notice")};
 async function getText(path){const r=await fetch(path);if(!r.ok)throw Error("Cannot load "+path+" ("+r.status+")");return r.text();}
@@ -40,11 +41,11 @@ async function renderChapter(ch,scroll=true){
   el.content.innerHTML=DOMPurify.sanitize(marked.parse(markdown,{gfm:true}));
   el.content.querySelectorAll("a[href],img[src]").forEach(node=>{
    const attr=node.tagName==="IMG"?"src":"href",value=node.getAttribute(attr);
-   if(value&&(value.startsWith("assets/")||value.startsWith("html5-tags.md")||value.startsWith("html5-events.md")||value.startsWith("html-mcq.md")))node.setAttribute(attr,"../original/"+value);
+   if(value&&(value.startsWith("assets/")||value.startsWith("html5-tags.md")||value.startsWith("html5-events.md")||value.startsWith("html-mcq.md")))node.setAttribute(attr,ORIGINAL_BASE+value);
   });
   
-  let extra="";if(ch.number===2)extra+='<p><a href="../original/html5-tags.md">html5-tags.md ↗</a></p>';if(ch.number===3)extra+='<p><a href="../original/html5-events.md">html5-events.md ↗</a></p>';
-  document.querySelector("#reader-supplements").innerHTML='<h3>'+t("sourceMaterial")+'</h3>'+extra+'<p><a href="../original/">'+t("sourceDocument")+' ↗</a></p>';
+  let extra="";if(ch.number===2)extra+='<p><a href=ORIGINAL_BASE+"html5-tags.md">html5-tags.md ↗</a></p>';if(ch.number===3)extra+='<p><a href=ORIGINAL_BASE+"html5-events.md">html5-events.md ↗</a></p>';
+  document.querySelector("#reader-supplements").innerHTML='<h3>'+t("sourceMaterial")+'</h3>'+extra+'<p><a href=ORIGINAL_BASE>'+t("sourceDocument")+' ↗</a></p>';
  }catch(error){console.error(error);el.content.innerHTML='<p class="reader-error">Unable to render this chapter.</p>';}
  if(scroll)window.scrollTo({top:0,behavior:"instant"});
 }
