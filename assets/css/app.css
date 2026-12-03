@@ -221,7 +221,7 @@ select {
 
 /* Floating HTML control */
 .floating-control{position:fixed;z-index:1000;top:14px;left:14px;font-family:"DM Sans",sans-serif}
-.control-logo{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--accent);color:#fff;box-shadow:0 5px 18px rgba(0,0,0,.16);font:700 15px Consolas,monospace;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}
+.control-logo{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--text);box-shadow:0 5px 18px rgba(0,0,0,.16);font:700 15px Consolas,monospace;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}
 .control-logo:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(0,0,0,.2)}
 .control-logo:focus-visible,.control-action:focus-visible,.control-link:focus-visible,.control-panel select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .control-panel{position:absolute;top:54px;left:0;width:224px;padding:12px;border:1px solid var(--line);border-radius:13px;background:var(--surface);box-shadow:0 14px 40px rgba(0,0,0,.18);color:var(--text)}
