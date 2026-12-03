@@ -356,3 +356,8 @@ select {
   height:34px;
   flex-basis:34px;
 }
+
+/* Language is a single toggle button, not a dropdown. */
+.language-group{display:block}
+.language-group .control-action{width:100%}
+.app-shell.is-collapsed .language-group .control-action{justify-content:center}
