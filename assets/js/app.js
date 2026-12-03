@@ -1,4 +1,4 @@
-const ORIGINAL_BASE="https://learning-zone.github.io/html-basics/";
+const LOCAL_SOURCE="source.html";
 const el={
  shell:document.querySelector("#app-shell"),
  toggle:document.querySelector("#control-toggle"),
@@ -50,7 +50,7 @@ async function init(){
    const number=document.createElement("span");
    number.className="toc-number";
    number.textContent=String(index+1).padStart(2,"0");
-   link.href=ORIGINAL_BASE+anchor;
+   link.href=LOCAL_SOURCE+anchor;
    link.target="source-frame";
    link.textContent=label.trim();
    item.append(number,link);
@@ -61,22 +61,31 @@ async function init(){
 init();
 
 
-// Scale the iframe viewport dynamically on wide screens. The iframe's CSS
-// viewport grows inversely to the visual scale, so its original max-width
-// container occupies more physical screen space without editing source CSS.
+// Scale against the actual article text width inside the same-origin local iframe.
 const sourceFrame=document.querySelector("#source-frame");
 const documentMain=document.querySelector("#main-content");
 function updateFrameScale(){
  if(!sourceFrame||!documentMain)return;
- const availableWidth=documentMain.clientWidth;
- const scale=window.matchMedia("(max-width: 760px)").matches
-  ? 1
-  : Math.max(1,Math.min(1.35,availableWidth/1100));
- documentMain.style.setProperty("--frame-scale",scale.toFixed(3));
+ if(window.matchMedia("(max-width: 760px)").matches){
+  documentMain.style.setProperty("--frame-scale","1");
+  return;
+ }
+ try{
+  const frameDocument=sourceFrame.contentDocument;
+  const article=frameDocument&&frameDocument.querySelector("#source-content");
+  const articleWidth=article?article.getBoundingClientRect().width:0;
+  if(!articleWidth)return;
+  const availableWidth=documentMain.clientWidth;
+  const scale=Math.max(1,availableWidth/articleWidth);
+  documentMain.style.setProperty("--frame-scale",scale.toFixed(3));
+ }catch(error){
+  console.warn("Lebar artikel lokal belum dapat diukur.",error);
+ }
 }
 if(documentMain){
  const frameObserver=new ResizeObserver(updateFrameScale);
  frameObserver.observe(documentMain);
+ sourceFrame.addEventListener("load",updateFrameScale);
  window.addEventListener("resize",updateFrameScale,{passive:true});
  updateFrameScale();
 }
