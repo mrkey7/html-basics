@@ -390,3 +390,9 @@ html,body{min-height:100%;margin:0}
 .document-main{min-width:0;width:100%;max-width:none;margin:0;padding:0;overflow:hidden}
 .source-frame{display:block;width:100%;height:100vh;min-height:100vh;border:0;background:#fff}
 @media(max-width:760px){.source-frame{height:100dvh;min-height:100dvh}}
+
+/* Keep the sidebar toggle accessible outside the collapsible panel. */
+.control-sidebar > .sidebar-brand-toggle{display:flex;flex:0 0 42px;align-self:stretch;position:relative;z-index:2}
+.app-shell.is-collapsed .control-sidebar > .sidebar-brand-toggle{align-self:center;width:42px;justify-content:center}
+.control-sidebar > #control-panel{display:flex}
+.app-shell.is-collapsed .control-sidebar > #control-panel{display:flex}
