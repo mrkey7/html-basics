@@ -81,7 +81,16 @@ async function loadToc(language){
  });
  return fragment;
 }
+function lockLayoutForLanguageChange(){
+ const sidebar=el.shell.querySelector(".control-sidebar");
+ if(!sidebar)return;
+ const width=sidebar.getBoundingClientRect().width;
+ el.shell.style.transition="none";
+ el.shell.style.gridTemplateColumns=width+"px minmax(0,1fr)";
+ sidebar.style.width=width+"px";
+}
 async function switchLanguage(){
+ lockLayoutForLanguageChange();
  const nextLanguage=currentLanguage==="en"?"id":"en";
  el.language.disabled=true;
  try{
