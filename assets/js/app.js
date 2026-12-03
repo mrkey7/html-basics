@@ -63,7 +63,7 @@ async function init(){
  try{await loadToc(currentLanguage);}
  catch(error){console.error(error);el.tocList.textContent=error.message;}
 }
-
+init();
 
 // Measure the source article at its natural size; only recalculate scale after layout settles.
 const documentMain=document.querySelector("#main-content");
