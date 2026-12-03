@@ -233,3 +233,32 @@ select {
 .control-panel select{width:100%;min-height:38px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--page);color:var(--text);font-size:13px}
 .control-link{border-top:1px solid var(--line);border-radius:0;margin-top:2px;padding-top:12px;padding-bottom:12px}
 @media(max-width:420px){.floating-control{top:10px;left:10px}.control-logo{width:40px;height:40px}.control-panel{top:49px}}
+
+
+/* Persistent two-column layout: sidebar + document */
+.app-shell{display:grid;grid-template-columns:58px minmax(0,1fr);min-height:100vh;align-items:stretch;transition:grid-template-columns .22s ease}
+.app-shell.is-expanded{grid-template-columns:236px minmax(0,1fr)}
+.control-sidebar{position:sticky;top:0;align-self:start;display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;height:100vh;min-height:100vh;padding:12px 8px;overflow-x:hidden;overflow-y:auto;border-right:1px solid var(--line);background:var(--surface);z-index:20}
+.control-logo{position:static;flex:0 0 42px;width:42px;height:42px;margin:0;border-radius:11px}
+.control-panel{position:static;display:flex;flex-direction:column;gap:3px;width:100%;padding:6px 0 12px;border:0;border-radius:0;background:transparent;box-shadow:none;color:var(--text)}
+.control-panel[hidden]{display:none}
+.control-group{padding:7px 5px 10px}
+.control-action,.control-link{justify-content:flex-start;min-height:42px;padding:9px 10px}
+.control-panel select{width:100%}
+.control-link{border-top:1px solid var(--line);margin-top:3px}
+.app-shell.is-expanded .control-sidebar{align-items:stretch;padding:12px}
+.app-shell.is-expanded .control-logo{align-self:flex-start}
+.app-shell.is-collapsed .control-sidebar{align-items:center;padding-left:7px;padding-right:7px}
+.app-shell.is-collapsed .control-panel{display:none}
+.document-main{min-width:0;width:100%;padding:38px clamp(20px,3vw,48px) 70px}
+.source-content{min-width:0;width:100%}
+.source-content h1,.source-content h2,.source-content h3,.source-content h4,.source-content h5,.source-content h6{scroll-margin-top:20px}
+@media(max-width:760px){
+ .app-shell{grid-template-columns:52px minmax(0,1fr)}
+ .app-shell.is-expanded{grid-template-columns:190px minmax(0,1fr)}
+ .control-sidebar{padding:10px 5px}
+ .app-shell.is-expanded .control-sidebar{padding:10px}
+ .control-logo{width:40px;height:40px;flex-basis:40px}
+ .document-main{padding:26px 14px 50px}
+ .source-content p,.source-content li{font-size:14px}
+}
