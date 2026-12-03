@@ -361,3 +361,24 @@ select {
 .language-group{display:block}
 .language-group .control-action{width:100%}
 .app-shell.is-collapsed .language-group .control-action{justify-content:center}
+
+/* Keep sidebar icon and label columns on one consistent grid. */
+.control-action .sidebar-icon,
+.control-link .sidebar-icon,
+.toc-navigation-header .sidebar-icon,
+.sidebar-brand-toggle .sidebar-icon{
+  flex:0 0 28px;
+  width:28px;
+  min-width:28px;
+}
+.control-action .sidebar-text,
+.control-link .sidebar-text,
+.toc-navigation-header .sidebar-text{
+  flex:1 1 auto;
+  min-width:0;
+}
+.toc-navigation-header{
+  gap:11px;
+  padding-left:7px;
+  padding-right:7px;
+}
