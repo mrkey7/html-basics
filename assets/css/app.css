@@ -700,3 +700,27 @@ html,body{min-height:100%;margin:0}
   background:var(--line);
   background-clip:padding-box;
 }
+
+
+/* Double-buffer the reader so a language reload never exposes a blank frame. */
+.document-main{
+  position:relative;
+  min-height:100vh;
+}
+.source-frame{
+  position:absolute;
+  top:0;
+  left:0;
+  opacity:0;
+  visibility:hidden;
+  transition:opacity .18s ease;
+  pointer-events:none;
+}
+.source-frame.is-visible{
+  opacity:1;
+  visibility:visible;
+  pointer-events:auto;
+}
+@media(prefers-reduced-motion:reduce){
+  .source-frame{transition:none}
+}
