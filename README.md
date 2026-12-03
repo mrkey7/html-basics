@@ -23,7 +23,7 @@ html-basics/
 
 - **Modern** is the application developed in this branch. Its interface supports English and Indonesian.
 - **Original** remains on the `master` branch and is accessed only through its published GitHub Pages website.
-- The Original link in Modern opens in a new browser tab. No Original source files, assets, styles, scripts, or Jekyll configuration are included in this branch.
+- The Original link in Modern points directly to https://learning-zone.github.io/html-basics/ and opens in a new browser tab. No Original source files, assets, styles, scripts, or Jekyll configuration are included in this branch.
 
 ## Run locally
 
