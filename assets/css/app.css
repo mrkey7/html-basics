@@ -549,3 +549,12 @@ html,body{min-height:100%;margin:0}
 .control-sidebar .toc-list a:hover{
   color:var(--accent);
 }
+
+
+/* Hover uses color and background only; reserve outlines for keyboard focus. */
+.control-sidebar .sidebar-brand-toggle:hover,
+.control-sidebar .control-action:hover,
+.control-sidebar .control-link:hover,
+.control-sidebar .toc-list li:hover{
+  box-shadow:none;
+}
