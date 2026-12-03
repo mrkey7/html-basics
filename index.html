@@ -4,18 +4,23 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="A structured reference for learning HTML fundamentals and browser APIs.">
 <title>HTML Basics</title><link rel="stylesheet" href="assets/css/app.css">
-<style>.mode-link{display:inline-flex;align-items:center;padding:7px 12px;border:1px solid var(--line);border-radius:9px;color:var(--text);font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}.mode-link:hover{background:var(--surface-soft);text-decoration:none}</style>
 </head>
 <body>
-<header class="topbar">
-<button type="button" id="toc-shortcut" class="icon-button toc-shortcut" aria-label="Jump to table of contents" title="Table of contents">☷</button>
-<a class="brand" href="./" id="home-link" aria-label="HTML Basics home"><span class="brand-mark">&lt;/&gt;</span><span class="brand-name">HTML Basics</span></a>
-<div class="topbar-tools">
-<label class="select-label" for="language-select" data-i18n="languageLabel">Language</label>
-<select id="language-select" aria-label="Select language"><option value="en">English</option><option value="id">Indonesia</option></select>
-<a class="mode-link" href="https://learning-zone.github.io/html-basics/" target="_blank" rel="noopener noreferrer" aria-label="Open Original in a new tab">← Original ↗</a>
-<button type="button" id="theme-toggle" class="icon-button" aria-label="Toggle color theme" title="Toggle color theme">◐</button>
-</div></header>
+<div class="floating-control">
+  <button type="button" id="control-toggle" class="control-logo" aria-label="Open controls" aria-expanded="false" aria-controls="control-panel" title="HTML Basics">&lt;/&gt;</button>
+  <nav id="control-panel" class="control-panel" aria-label="Document controls" hidden>
+    <div class="control-group">
+      <span class="control-label">Tema</span>
+      <button type="button" id="theme-toggle" class="control-action" aria-label="Toggle color theme">◐ <span>Ganti tema</span></button>
+    </div>
+    <div class="control-group">
+      <label class="control-label" for="language-select">Bahasa</label>
+      <select id="language-select" aria-label="Pilih bahasa"><option value="en">English</option><option value="id">Indonesia</option></select>
+    </div>
+    <a class="control-link" href="https://learning-zone.github.io/html-basics/" target="_blank" rel="noopener noreferrer">Sumber asal ↗</a>
+    <button type="button" id="toc-shortcut" class="control-action">☷ <span>Daftar isi</span></button>
+  </nav>
+</div>
 <main id="main-content" class="document-main">
 <article id="source-content" class="source-content" aria-label="HTML Basics source document"></article>
 </main>
