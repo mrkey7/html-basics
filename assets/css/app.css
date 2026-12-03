@@ -667,3 +667,36 @@ html,body{min-height:100%;margin:0}
   .app-shell.is-expanded .toc-navigation{margin-right:0}
   .app-shell.is-expanded .toc-list{padding-right:0}
 }
+
+
+/* Expanded mode: let the TOC scrollport reach the sidebar's outer edge. */
+.app-shell.is-expanded .control-sidebar > #control-panel{
+  overflow:visible;
+}
+.app-shell.is-expanded .toc-navigation{
+  flex:1 1 0;
+  width:calc(100% + 12px);
+  min-height:0;
+  margin-right:-12px;
+  overflow:hidden;
+}
+.app-shell.is-expanded .toc-list{
+  display:block;
+  flex:1 1 0;
+  height:0;
+  min-height:0;
+  width:100%;
+  margin:0;
+  padding:3px 12px 8px 0;
+  overflow-x:hidden;
+  overflow-y:auto;
+  scrollbar-width:auto;
+  scrollbar-gutter:auto;
+}
+.app-shell.is-expanded .toc-list::-webkit-scrollbar{width:8px}
+.app-shell.is-expanded .toc-list::-webkit-scrollbar-thumb{
+  border:2px solid transparent;
+  border-radius:8px;
+  background:var(--line);
+  background-clip:padding-box;
+}
