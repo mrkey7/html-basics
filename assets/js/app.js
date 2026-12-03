@@ -13,7 +13,7 @@ function setSidebarExpanded(expanded){
  el.toggle.setAttribute("aria-expanded",String(expanded));
  el.toggle.setAttribute("aria-label",expanded?"Minimalkan sidebar":"Buka sidebar");
 }
-el.toggle.addEventListener("click",()=>setSidebarExpanded(el.shell.classList.contains("is-collapsed")));
+el.toggle.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();setSidebarExpanded(el.shell.classList.contains("is-collapsed"));});
 document.addEventListener("keydown",event=>{
  if(event.key==="Escape"&&el.shell.classList.contains("is-expanded")){
   setSidebarExpanded(false);
@@ -37,10 +37,9 @@ async function init(){
   const response=await fetch(tocUrl);
   if(!response.ok)throw new Error("Daftar isi sumber tidak dapat dimuat ("+response.status+").");
   const markdown=await response.text();
-  const tocSection=markdown.match(/^##\\s+Table of Contents\\s*\\r?\\n([\\s\\S]*?)(?=\\r?\\n##\\s|$)/mi);
+  const tocSection=markdown.match(/^##\s+Table of Contents\s*\r?\n([\s\S]*?)(?=\r?\n##\s|$)/mi);
   if(!tocSection)throw new Error("Bagian Table of Contents tidak ditemukan di chapters.md.");
-  const entries=[...tocSection[1].matchAll(/^\\s*[*+-]\\s+\\[([^\\]]+)\\]\\((#[^)]+)\\)/gm)];
-  if(!entries.length)throw new Error("Entri daftar isi tidak ditemukan.");
+  const entries=[...tocSection[1].matchAll(/^\s*[*+-]\s+\[([^\]]+)\]\((#[^)]+)\)/gm);
   entries.forEach(([ ,label,anchor],index)=>{
    const item=document.createElement("li");
    const link=document.createElement("a");
