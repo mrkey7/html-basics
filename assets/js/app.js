@@ -1,129 +1,46 @@
-const state = {
-  language: "en",
-  mode: "modern",
-  theme: "light",
-  catalog: null,
-  translations: null
-};
-
-const elements = {
-  languageSelect: document.querySelector("#language-select"),
-  modeButtons: [...document.querySelectorAll(".mode-button")],
-  themeToggle: document.querySelector("#theme-toggle"),
-  navigation: document.querySelector("#section-navigation"),
-  search: document.querySelector("#navigation-search"),
-  topicGrid: document.querySelector("#topic-grid"),
-  topicCount: document.querySelector("#topic-count"),
-  originalPanel: document.querySelector("#original-panel")
-};
-
-async function loadJson(path) {
-  const response = await fetch(path);
-  if (!response.ok) throw new Error(`Unable to load ${path}: ${response.status}`);
-  return response.json();
+const state={language:"en",mode:"modern",theme:"light",catalog:null,translations:null,chapters:[],source:null,currentChapter:null};
+const el={language:document.querySelector("#language-select"),modeButtons:[...document.querySelectorAll(".mode-button")],theme:document.querySelector("#theme-toggle"),nav:document.querySelector("#section-navigation"),search:document.querySelector("#navigation-search"),grid:document.querySelector("#topic-grid"),count:document.querySelector("#topic-count"),home:document.querySelector("#home-view"),reader:document.querySelector("#reader-view"),content:document.querySelector("#reader-content"),notice:document.querySelector("#translation-notice")};
+async function getText(path){const r=await fetch(path);if(!r.ok)throw Error("Cannot load "+path+" ("+r.status+")");return r.text();}
+async function getJson(path){const r=await fetch(path);if(!r.ok)throw Error("Cannot load "+path+" ("+r.status+")");return r.json();}
+function t(key){return state.translations?.[key]??state.catalog.translations.en[key]??key;}
+function applyTranslations(){document.documentElement.lang=state.language;document.querySelectorAll("[data-i18n]").forEach(x=>x.textContent=t(x.dataset.i18n));document.querySelectorAll("[data-i18n-placeholder]").forEach(x=>x.placeholder=t(x.dataset.i18nPlaceholder));}
+function buildChapters(markdown){
+ const lines=markdown.split("\n"), found=[];
+ lines.forEach((line,index)=>{const m=line.match(/^## # (\d+)\.\s+(.+)$/);if(m)found.push({number:Number(m[1]),title:m[2].trim(),line:index});});
+ return found.map((x,i)=>({id:"chapter-"+x.number,number:x.number,title:x.title,startLine:x.line,endLine:found[i+1]?.line??lines.length,source:"README.md"}));
 }
-
-function translate(key) {
-  return state.translations?.[key] ?? key;
+function chapterTitle(ch){const key=({1:"introductionTitle",2:"tagsTitle",3:"eventsTitle",4:"formsTitle",5:"tablesTitle",6:"listsTitle",7:"iframeTitle",8:"urlTitle",9:"svgTitle",10:"canvasTitle",11:"storageTitle",12:"html5Title"}[ch.number]);return key?t(key):ch.title;}
+function chapterDescription(ch){const key=({1:"introductionDescription",2:"tagsDescription",3:"eventsDescription",4:"formsDescription",5:"tablesDescription",6:"listsDescription",7:"iframeDescription",8:"urlDescription",9:"svgDescription",10:"canvasDescription",11:"storageDescription",12:"html5Description"}[ch.number]);return key?t(key):"";}
+function renderNavigation(){el.nav.innerHTML=state.chapters.map(ch=>'<a class="nav-link" href="#chapter/'+ch.id+'" data-chapter-id="'+ch.id+'"><span class="nav-index">'+String(ch.number).padStart(2,"0")+'</span><span>'+chapterTitle(ch)+'</span></a>').join("");}
+function renderTopics(){el.grid.innerHTML=state.chapters.map(ch=>'<a class="topic-card" href="#chapter/'+ch.id+'" data-search-text="'+(chapterTitle(ch)+" "+ch.title).toLowerCase()+'"><div class="topic-card-top"><span class="topic-number">'+String(ch.number).padStart(2,"0")+'</span><span class="topic-arrow">↗</span></div><h3>'+chapterTitle(ch)+'</h3><p>'+chapterDescription(ch)+'</p></a>').join("");el.count.textContent=state.chapters.length+" "+t("topicsLabel");}
+function setLanguage(language){state.language=language==="id"?"id":"en";state.translations=state.catalog.translations[state.language]||state.catalog.translations.en;el.language.value=state.language;applyTranslations();renderNavigation();renderTopics();if(state.currentChapter)renderChapter(state.currentChapter,false);}
+function setMode(mode){state.mode=mode==="original"?"original":"modern";document.documentElement.dataset.mode=state.mode;el.modeButtons.forEach(b=>{const active=b.dataset.mode===state.mode;b.classList.toggle("is-active",active);b.setAttribute("aria-pressed",String(active));});if(state.currentChapter)el.content.classList.toggle("is-original",state.mode==="original");}
+function setTheme(theme){state.theme=theme==="dark"?"dark":"light";document.documentElement.dataset.theme=state.theme;el.theme.setAttribute("aria-label",state.theme==="dark"?"Switch to light theme":"Switch to dark theme");}
+function filterTopics(q){q=q.trim().toLowerCase();el.nav.querySelectorAll(".nav-link").forEach(x=>x.hidden=!x.textContent.toLowerCase().includes(q));el.grid.querySelectorAll(".topic-card").forEach(x=>x.hidden=!x.dataset.searchText.includes(q));}
+function routeTo(id){const ch=state.chapters.find(x=>x.id===id);if(!ch)return;if(location.hash!=="#chapter/"+id)location.hash="chapter/"+id;else renderChapter(ch);}
+async function renderChapter(ch,scroll=true){
+ state.currentChapter=ch;el.home.hidden=true;el.reader.hidden=false;
+ document.querySelector("#reader-category").textContent=t("chapterLabel")+" "+String(ch.number).padStart(2,"0");
+ document.querySelector("#reader-title").textContent=chapterTitle(ch);
+ document.querySelector("#reader-description").textContent=chapterDescription(ch);
+ el.notice.hidden=state.language!=="id";el.notice.textContent=t("translationNotice");
+ el.content.innerHTML='<p class="loading-message">Loading chapter...</p>';
+ el.nav.querySelectorAll(".nav-link").forEach(a=>a.classList.toggle("is-active",a.dataset.chapterId===ch.id));
+ const previous=state.chapters.find(x=>x.number===ch.number-1),next=state.chapters.find(x=>x.number===ch.number+1);
+ document.querySelector("#reader-position").textContent=ch.number+" / "+state.chapters.length;
+ const pb=document.querySelector("#previous-chapter"),nb=document.querySelector("#next-chapter");
+ pb.disabled=!previous;nb.disabled=!next;document.querySelector("#previous-label").textContent=previous?chapterTitle(previous):t("previousChapter");document.querySelector("#next-label").textContent=next?chapterTitle(next):t("nextChapter");
+ pb.onclick=()=>previous&&routeTo(previous.id);nb.onclick=()=>next&&routeTo(next.id);
+ try{
+  const lines=state.source.split("\n"),markdown=lines.slice(ch.startLine,ch.endLine).join("\n").trim();
+  el.content.innerHTML=DOMPurify.sanitize(marked.parse(markdown,{gfm:true}));
+  el.content.classList.toggle("is-original",state.mode==="original");
+  let extra="";if(ch.number===2)extra+='<p><a href="html5-tags.md">html5-tags.md ↗</a></p>';if(ch.number===3)extra+='<p><a href="html5-events.md">html5-events.md ↗</a></p>';
+  document.querySelector("#reader-supplements").innerHTML='<h3>'+t("sourceMaterial")+'</h3>'+extra+'<p><a href="README.md">'+t("sourceDocument")+' ↗</a></p>';
+ }catch(error){console.error(error);el.content.innerHTML='<p class="reader-error">Unable to render this chapter.</p>';}
+ if(scroll)window.scrollTo({top:0,behavior:"instant"});
 }
-
-function applyTranslations() {
-  document.documentElement.lang = state.language;
-  document.querySelectorAll("[data-i18n]").forEach((element) => {
-    element.textContent = translate(element.dataset.i18n);
-  });
-  document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => {
-    element.placeholder = translate(element.dataset.i18nPlaceholder);
-  });
-}
-
-function renderNavigation() {
-  const sections = state.catalog.sections;
-  elements.navigation.innerHTML = sections.map((section, index) => `
-    <a class="nav-link" href="#${section.id}" data-section-id="${section.id}">
-      <span class="nav-index">${String(index + 1).padStart(2, "0")}</span>
-      <span>${translate(section.titleKey)}</span>
-    </a>
-  `).join("");
-}
-
-function renderTopics() {
-  const sections = state.catalog.sections;
-  elements.topicGrid.innerHTML = sections.map((section, index) => `
-    <a class="topic-card" href="${section.href}" data-search-text="${translate(section.titleKey).toLowerCase()}">
-      <div class="topic-card-top">
-        <span class="topic-number">${String(index + 1).padStart(2, "0")}</span>
-        <span class="topic-arrow" aria-hidden="true">↗</span>
-      </div>
-      <h3>${translate(section.titleKey)}</h3>
-      <p>${translate(section.descriptionKey)}</p>
-    </a>
-  `).join("");
-  elements.topicCount.textContent = `${sections.length} ${translate("topicsLabel")}`;
-}
-
-function setLanguage(language) {
-  state.language = state.catalog.languages.includes(language) ? language : "en";
-  state.translations = state.catalog.translations[state.language] || state.catalog.translations.en;
-  elements.languageSelect.value = state.language;
-  applyTranslations();
-  renderNavigation();
-  renderTopics();
-}
-
-function setMode(mode) {
-  state.mode = mode === "original" ? "original" : "modern";
-  document.documentElement.dataset.mode = state.mode;
-  elements.modeButtons.forEach((button) => {
-    const active = button.dataset.mode === state.mode;
-    button.classList.toggle("is-active", active);
-    button.setAttribute("aria-pressed", String(active));
-  });
-  elements.topicGrid.closest(".content-section").hidden = state.mode === "original";
-  elements.originalPanel.hidden = state.mode !== "original";
-}
-
-function setTheme(theme) {
-  state.theme = theme === "dark" ? "dark" : "light";
-  document.documentElement.dataset.theme = state.theme;
-  elements.themeToggle.setAttribute("aria-label", state.theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
-}
-
-function filterNavigation(query) {
-  const normalizedQuery = query.trim().toLowerCase();
-  elements.navigation.querySelectorAll(".nav-link").forEach((link) => {
-    link.hidden = !link.textContent.toLowerCase().includes(normalizedQuery);
-  });
-  elements.topicGrid.querySelectorAll(".topic-card").forEach((card) => {
-    card.hidden = !card.dataset.searchText.includes(normalizedQuery);
-  });
-}
-
-async function initializeApp() {
-  try {
-    state.catalog = await loadJson("content/catalog.json");
-    setLanguage("en");
-    setMode("modern");
-    setTheme("light");
-
-    elements.languageSelect.addEventListener("change", (event) => setLanguage(event.target.value));
-    elements.modeButtons.forEach((button) => button.addEventListener("click", () => setMode(button.dataset.mode)));
-    elements.themeToggle.addEventListener("click", () => setTheme(state.theme === "light" ? "dark" : "light"));
-    elements.search.addEventListener("input", (event) => filterNavigation(event.target.value));
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) {
-        event.preventDefault();
-        elements.search.focus();
-      }
-    });
-  } catch (error) {
-    console.error(error);
-    document.querySelector("#main-content").innerHTML = `
-      <section class="original-panel">
-        <h2>Application could not be initialized</h2>
-        <p>Check that the project is served through a local web server and that content/catalog.json is available.</p>
-      </section>`;
-  }
-}
-
-initializeApp();
+function showHome(){state.currentChapter=null;el.reader.hidden=true;el.home.hidden=false;if(location.hash)history.replaceState(null,"",location.pathname+location.search);el.nav.querySelectorAll(".nav-link").forEach(x=>x.classList.remove("is-active"));window.scrollTo({top:0,behavior:"instant"});}
+function handleRoute(){const m=location.hash.match(/^#chapter\/chapter-(\d+)$/);if(!m){el.reader.hidden=true;el.home.hidden=false;state.currentChapter=null;return;}const ch=state.chapters.find(x=>x.number===Number(m[1]));if(ch)renderChapter(ch,false);}
+async function init(){try{state.catalog=await getJson("content/catalog.json");state.source=await getText("README.md");if(!window.marked||!window.DOMPurify)throw Error("Markdown libraries did not load. Check your internet connection.");state.chapters=buildChapters(state.source);if(!state.chapters.length)throw Error("No numbered chapters were found in README.md.");setLanguage(state.catalog.defaultLanguage||"en");setMode(state.catalog.defaultMode||"modern");setTheme("light");el.language.addEventListener("change",e=>setLanguage(e.target.value));el.modeButtons.forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.mode)));el.theme.addEventListener("click",()=>setTheme(state.theme==="light"?"dark":"light"));el.search.addEventListener("input",e=>filterTopics(e.target.value));document.querySelector("#back-home").addEventListener("click",showHome);document.querySelector("#home-link").addEventListener("click",e=>{e.preventDefault();showHome();});window.addEventListener("hashchange",handleRoute);document.addEventListener("keydown",e=>{if(e.key==="/"&&!["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName)){e.preventDefault();el.search.focus();}if(e.key==="Escape"&&state.currentChapter)showHome();});handleRoute();}catch(error){console.error(error);document.querySelector("#main-content").innerHTML='<section class="original-panel"><h2>Application could not be initialized</h2><p>'+error.message+'</p></section>';}}
+init();
