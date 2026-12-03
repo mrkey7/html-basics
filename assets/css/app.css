@@ -742,3 +742,29 @@ html,body{min-height:100%;margin:0}
 .control-sidebar .sidebar-icon{
   font-size:20px;
 }
+
+
+/* Mini TOC: make chapter numbers the focus, without heavy tiles or hover blocks. */
+.app-shell.is-collapsed .toc-list li{
+  justify-content:center;
+  padding:4px 0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+}
+.app-shell.is-collapsed .toc-number{
+  display:block;
+  width:auto;
+  height:auto;
+  padding:0;
+  border-radius:0;
+  background:transparent;
+  color:var(--text);
+  font:400 12px/1.5 "DM Sans",sans-serif;
+}
+.app-shell.is-collapsed .toc-list li:hover,
+.app-shell.is-collapsed .toc-list li:hover .toc-number{
+  background:transparent;
+  color:var(--text);
+  box-shadow:none;
+}
