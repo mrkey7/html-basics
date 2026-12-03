@@ -4,13 +4,9 @@ const el={
  content:document.querySelector("#source-content"),
  toggle:document.querySelector("#control-toggle"),
  panel:document.querySelector("#control-panel"),
- tocButton:document.querySelector("#toc-shortcut"),
- tocNav:document.querySelector("#toc-navigation"),
  tocList:document.querySelector("#toc-list"),
- tocBack:document.querySelector("#toc-back"),
  theme:document.querySelector("#theme-toggle")
 };
-let tocTarget=null;
 function setSidebarExpanded(expanded){
  el.shell.classList.toggle("is-collapsed",!expanded);
  el.shell.classList.toggle("is-expanded",expanded);
@@ -27,12 +23,6 @@ document.addEventListener("keydown",event=>{
   el.toggle.focus();
  }
 });
-function showToc(show){
- el.tocNav.hidden=!show;
- el.panel.querySelectorAll(".control-group,.control-link,#toc-shortcut").forEach(node=>node.hidden=show);
-}
-el.tocButton.addEventListener("click",()=>showToc(true));
-el.tocBack.addEventListener("click",()=>showToc(false));
 el.theme.addEventListener("click",()=>{
  const dark=document.documentElement.dataset.theme!=="dark";
  document.documentElement.dataset.theme=dark?"dark":"light";
@@ -53,7 +43,6 @@ async function init(){
    if(clean.startsWith("assets/")||/^(html5-tags|html5-events|html-mcq)\.md(?:$|#)/.test(clean))node.setAttribute(attr,ORIGINAL_BASE+clean);
   });
   const heading=[...el.content.querySelectorAll("h1,h2,h3,h4,h5,h6")].find(x=>x.textContent.trim().toLowerCase()==="table of contents");
-  tocTarget=heading||null;
   const sourceList=heading?.nextElementSibling;
   if(sourceList?.matches("ul,ol")){
    [...sourceList.querySelectorAll(":scope > li > a[href^='#']")].forEach((sourceLink,index)=>{
