@@ -25,47 +25,47 @@ el.theme.addEventListener("click",()=>{
  document.documentElement.dataset.theme=dark?"dark":"light";
  el.theme.title=dark?"Beralih ke tema terang":"Beralih ke tema gelap";
 });
-el.language.addEventListener("click",()=>{
- const next=document.documentElement.lang==="en"?"id":"en";
- document.documentElement.lang=next;
- el.languageName.textContent=next==="en"?"English":"Indonesia";
- el.language.title=next==="en"?"Switch language to Indonesia":"Ganti bahasa ke English";
+const sourceFrame=document.querySelector("#source-frame");
+let currentLanguage="en";
+async function loadToc(language){
+ el.tocList.replaceChildren();
+ const path=language==="id"?"content/translations/id/chapters.md":"content/chapters.md";
+ const response=await fetch(new URL(path,document.baseURI));
+ if(!response.ok)throw new Error("Daftar isi gagal dimuat ("+response.status+").");
+ const markdown=await response.text();
+ const heading=language==="id"?"Daftar Isi":"Table of Contents";
+ const match=new RegExp("^##\\s+"+heading+"\\s*$","mi").exec(markdown);
+ if(!match)throw new Error("Bagian "+heading+" tidak ditemukan.");
+ const remainder=markdown.slice(match.index+match[0].length);
+ const nextHeading=remainder.search(/^##\\s/m);
+ const tocText=nextHeading<0?remainder:remainder.slice(0,nextHeading);
+ const entries=[...tocText.matchAll(/^\\s*[*+-]\\s+\\[([^\\]]+)\\]\\((#[^)]+)\\)/gm)];
+ entries.forEach(([ ,label,anchor],index)=>{
+  const item=document.createElement("li"),link=document.createElement("a"),number=document.createElement("span");
+  number.className="toc-number";
+  number.textContent=String(index+1).padStart(2,"0");
+  number.title=label.trim(); item.title=label.trim();
+  link.href=LOCAL_SOURCE+"?lang="+language+anchor;
+  link.target="source-frame"; link.textContent=label.trim();
+  item.append(number,link); el.tocList.append(item);
+ });
+}
+el.language.addEventListener("click",async()=>{
+ currentLanguage=currentLanguage==="en"?"id":"en";
+ document.documentElement.lang=currentLanguage;
+ el.languageName.textContent=currentLanguage==="en"?"English":"Indonesia";
+ el.language.title=currentLanguage==="en"?"Switch language to Indonesia":"Ganti bahasa ke English";
+ sourceFrame.src=LOCAL_SOURCE+"?lang="+currentLanguage;
+ try{await loadToc(currentLanguage);}
+ catch(error){console.error(error);el.tocList.textContent=error.message;}
 });
 async function init(){
- try{
-  // chapters.md is part of this repository, not the upstream published website.
-  const tocUrl=new URL("content/chapters.md",document.baseURI);
-  const response=await fetch(tocUrl);
-  if(!response.ok)throw new Error("Daftar isi sumber tidak dapat dimuat ("+response.status+").");
-  const markdown=await response.text();
-  const tocHeading=markdown.match(/^##\s+Table of Contents\s*$/mi);
-  if(!tocHeading)throw new Error("Bagian Table of Contents tidak ditemukan di chapters.md.");
-  const tocStart=tocHeading.index+tocHeading[0].length;
-  const tocRemainder=markdown.slice(tocStart);
-  const nextHeading=tocRemainder.search(/^##\s/m);
-  const tocText=nextHeading<0?tocRemainder:tocRemainder.slice(0,nextHeading);
-  const entries=[...tocText.matchAll(/^\s*[*+-]\s+\[([^\]]+)\]\((#[^)]+)\)/gm)];
-  entries.forEach(([ ,label,anchor],index)=>{
-   const item=document.createElement("li");
-   const link=document.createElement("a");
-   const number=document.createElement("span");
-   number.className="toc-number";
-   number.textContent=String(index+1).padStart(2,"0");
-   number.title=label.trim();
-   item.title=label.trim();
-   link.href=LOCAL_SOURCE+anchor;
-   link.target="source-frame";
-   link.textContent=label.trim();
-   item.append(number,link);
-   el.tocList.append(item);
-  });
- }catch(error){console.error(error);el.tocList.textContent=error.message;}
+ try{await loadToc(currentLanguage);}
+ catch(error){console.error(error);el.tocList.textContent=error.message;}
 }
-init();
 
 
 // Measure the source article at its natural size; only recalculate scale after layout settles.
-const sourceFrame=document.querySelector("#source-frame");
 const documentMain=document.querySelector("#main-content");
 const appShell=document.querySelector("#app-shell");
 let naturalArticleWidth=0;
