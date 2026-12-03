@@ -61,26 +61,33 @@ async function init(){
 init();
 
 
-// Scale against the actual article text width inside the same-origin local iframe.
+// Measure the article only at scale 1 to prevent cumulative scale feedback.
 const sourceFrame=document.querySelector("#source-frame");
 const documentMain=document.querySelector("#main-content");
+let scaleMeasureFrame=0;
 function updateFrameScale(){
  if(!sourceFrame||!documentMain)return;
+ if(scaleMeasureFrame)cancelAnimationFrame(scaleMeasureFrame);
  if(window.matchMedia("(max-width: 760px)").matches){
   documentMain.style.setProperty("--frame-scale","1");
   return;
  }
- try{
-  const frameDocument=sourceFrame.contentDocument;
-  const article=frameDocument&&frameDocument.querySelector("#source-content");
-  const articleWidth=article?article.getBoundingClientRect().width:0;
-  if(!articleWidth)return;
-  const availableWidth=documentMain.clientWidth;
-  const scale=Math.max(1,availableWidth/articleWidth);
-  documentMain.style.setProperty("--frame-scale",scale.toFixed(3));
- }catch(error){
-  console.warn("Lebar artikel lokal belum dapat diukur.",error);
- }
+ const availableWidth=documentMain.clientWidth;
+ // Always return to the unscaled layout before measuring the article.
+ documentMain.style.setProperty("--frame-scale","1");
+ scaleMeasureFrame=requestAnimationFrame(()=>{
+  scaleMeasureFrame=0;
+  try{
+   const frameDocument=sourceFrame.contentDocument;
+   const article=frameDocument&&frameDocument.querySelector("#source-content");
+   const articleWidth=article?article.getBoundingClientRect().width:0;
+   if(!articleWidth)return;
+   const scale=Math.max(1,availableWidth/articleWidth);
+   documentMain.style.setProperty("--frame-scale",scale.toFixed(3));
+  }catch(error){
+   console.warn("Lebar artikel lokal belum dapat diukur.",error);
+  }
+ });
 }
 if(documentMain){
  const frameObserver=new ResizeObserver(updateFrameScale);
