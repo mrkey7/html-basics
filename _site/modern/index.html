@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A structured reference for learning HTML fundamentals and browser APIs.">
+<title>HTML Basics</title><link rel="stylesheet" href="assets/css/app.css">
+<style>.mode-link{display:inline-flex;align-items:center;padding:7px 12px;border:1px solid var(--line);border-radius:9px;color:var(--text);font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}.mode-link:hover{background:var(--surface-soft);text-decoration:none}</style>
+</head>
+<body>
+<header class="topbar">
+<a class="brand" href="./" id="home-link" aria-label="HTML Basics home"><span class="brand-mark">&lt;/&gt;</span><span class="brand-name">HTML Basics</span></a>
+<div class="topbar-tools">
+<label class="select-label" for="language-select" data-i18n="languageLabel">Language</label>
+<select id="language-select" aria-label="Select language"><option value="en">English</option><option value="id">Indonesia</option></select>
+<a class="mode-link" href="../original/" aria-label="Back to Original">← Original</a>
+<button type="button" id="theme-toggle" class="icon-button" aria-label="Toggle color theme" title="Toggle color theme">◐</button>
+</div></header>
+<div class="page-layout">
+<aside class="sidebar" id="chapter-sidebar" aria-label="Table of contents">
+<button type="button" id="sidebar-toggle" class="sidebar-toggle" aria-label="Expand chapter sidebar" aria-expanded="false" title="Expand sidebar"><span aria-hidden="true">›</span></button>
+<nav id="section-navigation" class="section-navigation" aria-label="Chapter navigation"></nav>
+</aside>
+<main id="main-content" class="main-content" tabindex="-1">
+<div id="home-view">
+<section class="hero"><div class="eyebrow" data-i18n="eyebrow">THE WEB, STEP BY STEP</div><h1 data-i18n="heroTitle">HTML Basics</h1><p class="hero-description" data-i18n="heroDescription">A practical reference to HTML, its elements, forms, events, and browser capabilities.</p><div class="hero-meta"><span class="meta-pill">HTML</span><span class="meta-pill" data-i18n="referencePill">Learning reference</span></div></section>
+<section class="content-section"><div class="section-heading"><div><div class="eyebrow" data-i18n="startHere">START HERE</div><h2 data-i18n="topicsTitle">Explore topics</h2></div><span id="topic-count" class="topic-count"></span></div><div id="topic-grid" class="topic-grid"></div></section>
+
+</div>
+<article id="reader-view" class="reader-view" hidden>
+<div class="reader-toolbar"><button type="button" id="back-home" class="text-button">← <span data-i18n="backToTopics">All topics</span></button><span id="reader-position" class="reader-position"></span></div>
+<header class="reader-header"><div id="reader-category" class="eyebrow"></div><h1 id="reader-title"></h1><p id="reader-description" class="reader-description"></p></header>
+<div id="translation-notice" class="translation-notice" hidden></div>
+<div id="reader-content" class="reader-content"></div><div id="reader-supplements" class="reader-supplements"></div>
+<nav class="reader-pagination" aria-label="Chapter navigation"><button type="button" id="previous-chapter" class="page-nav-button"><span>←</span><span id="previous-label"></span></button><button type="button" id="next-chapter" class="page-nav-button"><span id="next-label"></span><span>→</span></button></nav>
+</article>
+<footer class="page-footer"><span>HTML Basics</span><span data-i18n="footerNote">An open learning reference</span></footer>
+</main></div>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script><script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script><script src="assets/js/app.js" defer></script>
+</body></html>
