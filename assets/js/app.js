@@ -99,9 +99,6 @@ async function switchLanguage(){
    waitForFrame(prepareSpareFrame(),LOCAL_SOURCE+"?lang="+nextLanguage)
   ]);
   const nextFrame=spareFrame;
-  const nextArticle=nextFrame.contentDocument?.querySelector("#source-content");
-  const nextNaturalWidth=nextArticle?nextArticle.getBoundingClientRect().width:0;
-  if(nextNaturalWidth)naturalArticleWidth=nextNaturalWidth;
   el.tocList.replaceChildren(tocFragment);
   nextFrame.classList.add("is-visible");
   activeFrame.classList.remove("is-visible");
@@ -120,7 +117,6 @@ async function switchLanguage(){
   document.documentElement.lang=currentLanguage;
   el.languageName.textContent=currentLanguage==="en"?"English":"Indonesia";
   el.language.title=currentLanguage==="en"?"Switch language to Indonesia":"Ganti bahasa ke English";
-  applyFrameScale();
  }catch(error){
   console.error(error);
  }finally{
