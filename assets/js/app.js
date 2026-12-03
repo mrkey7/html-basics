@@ -1,9 +1,7 @@
 const ORIGINAL_BASE="https://learning-zone.github.io/html-basics/";
 const el={
  shell:document.querySelector("#app-shell"),
- content:document.querySelector("#source-content"),
  toggle:document.querySelector("#control-toggle"),
- panel:document.querySelector("#control-panel"),
  tocList:document.querySelector("#toc-list"),
  theme:document.querySelector("#theme-toggle"),
  language:document.querySelector("#language-toggle"),
@@ -15,9 +13,7 @@ function setSidebarExpanded(expanded){
  el.toggle.setAttribute("aria-expanded",String(expanded));
  el.toggle.setAttribute("aria-label",expanded?"Minimalkan sidebar":"Buka sidebar");
 }
-el.toggle.addEventListener("click",()=>{
- setSidebarExpanded(el.shell.classList.contains("is-collapsed"));
-});
+el.toggle.addEventListener("click",()=>setSidebarExpanded(el.shell.classList.contains("is-collapsed")));
 document.addEventListener("keydown",event=>{
  if(event.key==="Escape"&&el.shell.classList.contains("is-expanded")){
   setSidebarExpanded(false);
@@ -33,23 +29,17 @@ el.language.addEventListener("click",()=>{
  const next=document.documentElement.lang==="en"?"id":"en";
  document.documentElement.lang=next;
  el.languageName.textContent=next==="en"?"English":"Indonesia";
- el.language.title="Ganti bahasa";
 });
 async function init(){
  try{
-  const response=await fetch("content/chapters.md");
-  if(!response.ok)throw new Error("Cannot load content/chapters.md ("+response.status+")");
+  const response=await fetch(ORIGINAL_BASE+"content/chapters.md");
+  if(!response.ok)throw new Error("Daftar isi sumber tidak dapat dimuat ("+response.status+").");
   const markdown=await response.text();
-  if(!window.marked||!window.DOMPurify)throw new Error("Markdown renderer did not load. Check your internet connection.");
+  if(!window.marked)throw new Error("Markdown renderer tidak tersedia.");
   marked.setOptions({gfm:true,breaks:false});
-  el.content.innerHTML=DOMPurify.sanitize(marked.parse(markdown));
-  el.content.querySelectorAll("a[href],img[src]").forEach(node=>{
-   const attr=node.tagName==="IMG"?"src":"href",value=node.getAttribute(attr);
-   if(!value||/^(https?:|mailto:|tel:|#|\/\/)/i.test(value))return;
-   const clean=value.replace(/^\.\//,"");
-   if(clean.startsWith("assets/")||/^(html5-tags|html5-events|html-mcq)\.md(?:$|#)/.test(clean))node.setAttribute(attr,ORIGINAL_BASE+clean);
-  });
-  const heading=[...el.content.querySelectorAll("h1,h2,h3,h4,h5,h6")].find(x=>x.textContent.trim().toLowerCase()==="table of contents");
+  const parsed=document.createElement("div");
+  parsed.innerHTML=marked.parse(markdown);
+  const heading=[...parsed.querySelectorAll("h1,h2,h3,h4,h5,h6")].find(x=>x.textContent.trim().toLowerCase()==="table of contents");
   const sourceList=heading?.nextElementSibling;
   if(sourceList?.matches("ul,ol")){
    [...sourceList.querySelectorAll(":scope > li > a[href^='#']")].forEach((sourceLink,index)=>{
@@ -58,13 +48,13 @@ async function init(){
     const number=document.createElement("span");
     number.className="toc-number";
     number.textContent=String(index+1).padStart(2,"0");
-    link.href=sourceLink.getAttribute("href");
+    link.href=ORIGINAL_BASE+sourceLink.getAttribute("href");
+    link.target="source-frame";
     link.textContent=sourceLink.textContent.trim();
     item.append(number,link);
     el.tocList.append(item);
    });
   }
-  const hash=decodeURIComponent(location.hash.slice(1));if(hash)document.getElementById(hash)?.scrollIntoView();
- }catch(error){console.error(error);el.content.textContent=error.message;}
+ }catch(error){console.error(error);el.tocList.textContent=error.message;}
 }
 init();
