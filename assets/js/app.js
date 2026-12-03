@@ -32,29 +32,27 @@ el.language.addEventListener("click",()=>{
 });
 async function init(){
  try{
-  const response=await fetch(ORIGINAL_BASE+"content/chapters.md");
+  // chapters.md is part of this repository, not the upstream published website.
+  const tocUrl=new URL("content/chapters.md",document.baseURI);
+  const response=await fetch(tocUrl);
   if(!response.ok)throw new Error("Daftar isi sumber tidak dapat dimuat ("+response.status+").");
   const markdown=await response.text();
-  if(!window.marked)throw new Error("Markdown renderer tidak tersedia.");
-  marked.setOptions({gfm:true,breaks:false});
-  const parsed=document.createElement("div");
-  parsed.innerHTML=marked.parse(markdown);
-  const heading=[...parsed.querySelectorAll("h1,h2,h3,h4,h5,h6")].find(x=>x.textContent.trim().toLowerCase()==="table of contents");
-  const sourceList=heading?.nextElementSibling;
-  if(sourceList?.matches("ul,ol")){
-   [...sourceList.querySelectorAll(":scope > li > a[href^='#']")].forEach((sourceLink,index)=>{
-    const item=document.createElement("li");
-    const link=document.createElement("a");
-    const number=document.createElement("span");
-    number.className="toc-number";
-    number.textContent=String(index+1).padStart(2,"0");
-    link.href=ORIGINAL_BASE+sourceLink.getAttribute("href");
-    link.target="source-frame";
-    link.textContent=sourceLink.textContent.trim();
-    item.append(number,link);
-    el.tocList.append(item);
-   });
-  }
+  const tocSection=markdown.match(/^##\\s+Table of Contents\\s*\\r?\\n([\\s\\S]*?)(?=\\r?\\n##\\s|$)/mi);
+  if(!tocSection)throw new Error("Bagian Table of Contents tidak ditemukan di chapters.md.");
+  const entries=[...tocSection[1].matchAll(/^\\s*[*+-]\\s+\\[([^\\]]+)\\]\\((#[^)]+)\\)/gm)];
+  if(!entries.length)throw new Error("Entri daftar isi tidak ditemukan.");
+  entries.forEach(([ ,label,anchor],index)=>{
+   const item=document.createElement("li");
+   const link=document.createElement("a");
+   const number=document.createElement("span");
+   number.className="toc-number";
+   number.textContent=String(index+1).padStart(2,"0");
+   link.href=ORIGINAL_BASE+anchor;
+   link.target="source-frame";
+   link.textContent=label.trim();
+   item.append(number,link);
+   el.tocList.append(item);
+  });
  }catch(error){console.error(error);el.tocList.textContent=error.message;}
 }
 init();
