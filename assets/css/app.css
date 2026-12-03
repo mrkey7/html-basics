@@ -110,6 +110,8 @@ select {
 }
 .nav-title { display: none; }
 .sidebar.is-expanded .section-navigation { justify-items: stretch; }
+.sidebar.is-expanded .nav-title { display: block; overflow: hidden; color: inherit; font-size: 13px; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
+.sidebar.is-expanded .nav-link { grid-template-columns: 34px minmax(0,1fr); justify-items: start; gap: 9px; padding: 7px 10px; }
 .nav-link:hover, .nav-link.is-active { color: var(--accent); background: var(--accent-soft); border-color: var(--line); }
 .nav-index { display: block; width: auto; color: inherit; font: 600 11px/1 Consolas, monospace; }
 .sidebar-footer { display: flex; align-items: center; gap: 8px; margin-top: auto; padding: 18px 10px 4px; color: var(--muted); font-size: 11px; }
