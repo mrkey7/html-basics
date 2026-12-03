@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-mode="modern">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A structured reference for learning HTML fundamentals and browser APIs.">
+  <title>HTML Basics</title>
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="HTML Basics home">
+      <span class="brand-mark">&lt;/&gt;</span>
+      <span class="brand-name">HTML Basics</span>
+    </a>
+    <div class="topbar-tools">
+      <label class="select-label" for="language-select" data-i18n="languageLabel">Language</label>
+      <select id="language-select" aria-label="Select language">
+        <option value="en">English</option>
+        <option value="id">Indonesia</option>
+      </select>
+      <div class="mode-switch" role="group" aria-label="Reading mode">
+        <button type="button" class="mode-button is-active" data-mode="modern" data-i18n="modernMode">Modern</button>
+        <button type="button" class="mode-button" data-mode="original" data-i18n="originalMode">Original</button>
+      </div>
+      <button type="button" id="theme-toggle" class="icon-button" aria-label="Toggle color theme" title="Toggle color theme">◐</button>
+    </div>
+  </header>
+
+  <div class="page-layout">
+    <aside class="sidebar" aria-label="Main navigation">
+      <div class="sidebar-heading" data-i18n="navigation">Navigation</div>
+      <label class="search-box">
+        <span aria-hidden="true">⌕</span>
+        <input id="navigation-search" type="search" placeholder="Search topics..." data-i18n-placeholder="searchPlaceholder">
+        <kbd>/</kbd>
+      </label>
+      <nav id="section-navigation" class="section-navigation"></nav>
+      <div class="sidebar-footer">
+        <span class="status-dot"></span>
+        <span data-i18n="sourceNote">Based on the English source</span>
+      </div>
+    </aside>
+
+    <main id="main-content" class="main-content" tabindex="-1">
+      <section class="hero">
+        <div class="eyebrow" data-i18n="eyebrow">THE WEB, STEP BY STEP</div>
+        <h1 data-i18n="heroTitle">HTML Basics</h1>
+        <p class="hero-description" data-i18n="heroDescription">A practical reference to HTML, its elements, forms, events, and browser capabilities.</p>
+        <div class="hero-meta">
+          <span class="meta-pill">HTML</span>
+          <span class="meta-pill" data-i18n="referencePill">Learning reference</span>
+        </div>
+      </section>
+
+      <section class="content-section">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow" data-i18n="startHere">START HERE</div>
+            <h2 data-i18n="topicsTitle">Explore topics</h2>
+          </div>
+          <span id="topic-count" class="topic-count"></span>
+        </div>
+        <div id="topic-grid" class="topic-grid"></div>
+      </section>
+
+      <section id="original-panel" class="original-panel" hidden>
+        <div class="eyebrow" data-i18n="sourceMaterial">SOURCE MATERIAL</div>
+        <h2 data-i18n="originalTitle">Original project files</h2>
+        <p data-i18n="originalDescription">The original English documents are kept unchanged. Open a source file to read the original material.</p>
+        <div class="source-links">
+          <a href="README.md">README.md <span>↗</span></a>
+          <a href="html5-tags.md">html5-tags.md <span>↗</span></a>
+          <a href="html5-events.md">html5-events.md <span>↗</span></a>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <span>HTML Basics</span>
+        <span data-i18n="footerNote">An open learning reference</span>
+      </footer>
+    </main>
+  </div>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>
